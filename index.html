@@ -1,0 +1,1809 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>กลุ่มบริหารงานบุคคล | โรงเรียนวัดสุทธิวราราม (Personnel Administration Division)</title>
+  <meta name="description" content="ศูนย์รวมข้อมูลกลุ่มบริหารงานบุคคล โรงเรียนวัดสุทธิวราราม งานบุคคล งานพัฒนาบุคลากร ส่งเสริมพัฒนานักเรียน ระบบดูแลช่วยเหลือนักเรียน และวินัยความประพฤติ">
+
+  <!-- Favicon & Apple Touch Icon -->
+  <link rel="icon" type="image/png" href="https://suthi.ac.th/wp-content/uploads/2022/11/SUTHIWARARAM_SCHOOL_LOGO.png">
+  <link rel="apple-touch-icon" href="https://suthi.ac.th/wp-content/uploads/2022/11/SUTHIWARARAM_SCHOOL_LOGO.png">
+
+  <!-- Open Graph / LINE / Facebook Share Metadata -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="th_TH">
+  <meta property="og:site_name" content="กลุ่มบริหารงานบุคคล โรงเรียนวัดสุทธิวราราม">
+  <meta property="og:title" content="กลุ่มบริหารงานบุคคล | โรงเรียนวัดสุทธิวราราม">
+  <meta property="og:description" content="Personnel Administration Division โครงสร้างงานบุคคล พัฒนาบุคลากร กิจการนักเรียน ระบบดูแลช่วยเหลือ และวินัยความประพฤติ">
+  <meta property="og:url" content="https://suthi.ac.th/department/personnel/">
+  <meta property="og:image" content="https://suthi.ac.th/wp-content/uploads/2022/11/SUTHIWARARAM_SCHOOL_LOGO.png">
+
+  <!-- Google Fonts: IBM Plex Sans Thai & Prompt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Prompt:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    :root {
+      --chula-pink: #DE5C8E;
+      --chula-pink-dark: #C24174;
+      --chula-pink-soft: #FDF2F6;
+      --chula-pink-border: #F8C6D8;
+      --suthi-green: #2D8A68;
+      --suthi-green-soft: #ECFDF5;
+      --text-main: #141416;
+      --text-secondary: #4B5563;
+      --text-muted: #9CA3AF;
+      --bg-white: #FFFFFF;
+      --bg-gray: #F8F9FA;
+      --border-color: #E5E7EB;
+      --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.04);
+      --shadow-hover: 0 16px 36px rgba(0, 0, 0, 0.08);
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 76px;
+      overflow-x: clip;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans Thai', sans-serif;
+      background-color: var(--bg-white);
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'IBM Plex Sans Thai', 'Prompt', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    /* Top Utility Bar */
+    .top-utility-bar {
+      background: #141416;
+      color: #E5E7EB;
+      font-size: 0.78rem;
+      padding: 7px 24px;
+    }
+
+    .top-utility-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .utility-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .utility-links a {
+      color: #F3F4F6;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s;
+    }
+
+    .utility-links a:hover { color: var(--chula-pink); }
+
+    /* Sticky White Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(229, 231, 235, 0.85);
+      transition: box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .navbar.scrolled {
+      background: rgba(255, 255, 255, 0.97);
+      box-shadow: 0 8px 28px rgba(20, 20, 22, 0.06);
+    }
+
+    .nav-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 11px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+      min-width: 0;
+    }
+
+    .nav-brand img { height: 42px; width: auto; flex-shrink: 0; }
+    .nav-divider { width: 1px; height: 28px; background: var(--border-color); flex-shrink: 0; }
+    .nav-title { font-weight: 700; font-size: 1.04rem; color: var(--text-main); line-height: 1.2; white-space: nowrap; }
+    .nav-subtitle { font-size: 0.77rem; color: var(--chula-pink); font-weight: 600; white-space: nowrap; }
+
+    /* Desktop Menu */
+    .nav-menu-desktop {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      list-style: none;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 6px 2px;
+      position: relative;
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: var(--chula-pink);
+      border-radius: 2px;
+      transition: width 0.25s var(--ease-out-expo);
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--chula-pink);
+      font-weight: 600;
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    /* Mobile Header Actions */
+    .mobile-nav-actions {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .mobile-quick-grade-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 9999px;
+      background: var(--chula-pink-soft);
+      border: 1px solid var(--chula-pink-border);
+      color: var(--chula-pink-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      min-height: 38px;
+      transition: all 0.2s;
+    }
+
+    .mobile-menu-btn {
+      background: #141416;
+      border: none;
+      color: #FFFFFF;
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(20, 20, 22, 0.16);
+    }
+
+    .hamburger-bars {
+      width: 18px;
+      height: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hamburger-bars span {
+      display: block;
+      height: 2px;
+      width: 100%;
+      background: #FFFFFF;
+      border-radius: 2px;
+    }
+
+    .hamburger-bars span:nth-child(2) { width: 72%; align-self: flex-end; }
+
+    /* Mobile Drawer */
+    .mobile-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 15, 18, 0.58);
+      backdrop-filter: blur(6px);
+      z-index: 1800;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .mobile-drawer-backdrop.open { opacity: 1; visibility: visible; }
+
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(88vw, 370px);
+      background: #FFFFFF;
+      z-index: 1900;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -16px 0 48px rgba(0, 0, 0, 0.18);
+      transform: translateX(102%);
+      transition: transform 0.36s var(--ease-out-expo);
+      padding-bottom: env(safe-area-inset-bottom, 16px);
+    }
+
+    .mobile-drawer.open { transform: translateX(0); }
+
+    .drawer-header {
+      background: linear-gradient(135deg, #141416 0%, #2A1621 60%, #5B1939 100%);
+      color: #FFFFFF;
+      padding: 20px 20px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .drawer-brand-info { display: flex; align-items: center; gap: 12px; }
+
+    .drawer-brand-info img {
+      width: 40px;
+      height: auto;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 4px;
+      border-radius: 10px;
+    }
+
+    .drawer-close-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .drawer-body { flex: 1; overflow-y: auto; padding: 18px 18px 24px; }
+
+    .drawer-section-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      padding-left: 4px;
+    }
+
+    .drawer-quick-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .drawer-quick-tile {
+      background: var(--bg-gray);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .drawer-quick-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--chula-pink-soft);
+      color: var(--chula-pink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+    }
+
+    .drawer-quick-icon.green { background: var(--suthi-green-soft); color: var(--suthi-green); }
+    .drawer-quick-tile strong { font-size: 0.85rem; font-weight: 700; line-height: 1.25; }
+    .drawer-quick-tile span { font-size: 0.72rem; color: var(--text-secondary); }
+
+    .drawer-nav-list { display: flex; flex-direction: column; gap: 6px; }
+
+    .drawer-nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 15px;
+      text-decoration: none;
+      color: var(--text-main);
+      border: 1px solid transparent;
+    }
+
+    .drawer-nav-item:hover,
+    .drawer-nav-item.active {
+      background: var(--chula-pink-soft);
+      border-color: var(--chula-pink-border);
+    }
+
+    .drawer-nav-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+
+    .drawer-nav-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--bg-gray);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.92rem;
+      flex-shrink: 0;
+    }
+
+    .drawer-nav-item.active .drawer-nav-icon,
+    .drawer-nav-item:hover .drawer-nav-icon {
+      background: var(--chula-pink);
+      color: #FFFFFF;
+    }
+
+    .drawer-nav-title { font-size: 0.94rem; font-weight: 600; color: var(--text-main); line-height: 1.25; }
+    .drawer-nav-sub { font-size: 0.74rem; color: var(--text-secondary); }
+
+    .drawer-footer {
+      padding: 14px 18px;
+      border-top: 1px solid var(--border-color);
+      background: var(--bg-gray);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .drawer-call-btn {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: #141416;
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    /* Buttons */
+    .btn-pill-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 20px;
+      border: 1px solid var(--text-main);
+      border-radius: 9999px;
+      background: var(--bg-white);
+      color: var(--text-main);
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      min-height: 42px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-pill-outline:hover { background: var(--text-main); color: var(--bg-white); }
+
+    .btn-pill-pink {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 24px;
+      border: 1px solid var(--chula-pink);
+      border-radius: 9999px;
+      background: var(--chula-pink);
+      color: #FFFFFF;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    .btn-pill-pink:hover { background: var(--chula-pink-dark); border-color: var(--chula-pink-dark); }
+
+    /* Hero Header */
+    .hero-modern {
+      position: relative;
+      background-color: #FFFFFF;
+      background-image:
+        radial-gradient(at 88% 12%, rgba(222, 92, 142, 0.12) 0px, transparent 48%),
+        radial-gradient(at 8% 85%, rgba(45, 138, 104, 0.08) 0px, transparent 45%),
+        radial-gradient(#E5E7EB 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+      border-bottom: 1px solid var(--border-color);
+      padding: 52px 24px 48px;
+    }
+
+    .hero-wrapper { max-width: 1280px; margin: 0 auto; }
+
+    .hero-main-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      align-items: center;
+      gap: 44px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 16px;
+      background: var(--bg-white);
+      border: 1px solid var(--border-color);
+      border-radius: 9999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 20px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--chula-pink);
+      animation: pulsePink 2s infinite;
+    }
+
+    @keyframes pulsePink {
+      0% { box-shadow: 0 0 0 0 rgba(222, 92, 142, 0.65); }
+      70% { box-shadow: 0 0 0 8px rgba(222, 92, 142, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(222, 92, 142, 0); }
+    }
+
+    .hero-display-title {
+      font-size: clamp(2.15rem, 4.4vw, 3.55rem);
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.16;
+      margin-bottom: 18px;
+    }
+
+    .hero-display-title .highlight-pink { color: var(--chula-pink); }
+
+    .hero-lead {
+      font-size: clamp(1rem, 1.4vw, 1.12rem);
+      color: var(--text-secondary);
+      max-width: 580px;
+      margin-bottom: 26px;
+    }
+
+    /* Search */
+    .hero-search-box { position: relative; max-width: 560px; margin-bottom: 16px; }
+
+    .hero-search-input-wrap {
+      display: flex;
+      align-items: center;
+      background: #FFFFFF;
+      border: 1.5px solid #D1D5DB;
+      border-radius: 9999px;
+      padding: 6px 8px 6px 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+    }
+
+    .hero-search-input-wrap:focus-within {
+      border-color: var(--chula-pink);
+      box-shadow: 0 8px 28px rgba(222, 92, 142, 0.14);
+    }
+
+    .hero-search-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.96rem;
+      color: var(--text-main);
+      min-width: 0;
+    }
+
+    .hero-search-btn {
+      background: var(--text-main);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 9999px;
+      padding: 10px 20px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-search-btn:hover { background: var(--chula-pink); }
+
+    .search-results-dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      right: 0;
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      box-shadow: var(--shadow-hover);
+      z-index: 50;
+      overflow: hidden;
+    }
+
+    .search-results-dropdown.active { display: block; }
+
+    .search-result-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 18px;
+      text-decoration: none;
+      color: var(--text-main);
+      border-bottom: 1px solid #F3F4F6;
+      font-size: 0.9rem;
+    }
+
+    .search-result-item:hover { background: var(--chula-pink-soft); color: var(--chula-pink-dark); }
+
+    .smart-chips { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+
+    .smart-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      background: var(--bg-gray);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .smart-chip:hover {
+      background: var(--chula-pink-soft);
+      border-color: var(--chula-pink-border);
+      color: var(--chula-pink-dark);
+    }
+
+    /* Hero Bento */
+    .hero-bento { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+
+    .bento-featured {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, #141416 0%, #2B1722 60%, #701A43 100%);
+      color: #FFFFFF;
+      border-radius: 22px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 190px;
+      box-shadow: 0 16px 36px rgba(20, 20, 22, 0.14);
+    }
+
+    .bento-top-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+    .bento-badge-pink { background: var(--chula-pink); color: #FFFFFF; font-size: 0.72rem; font-weight: 700; padding: 4px 12px; border-radius: 9999px; }
+
+    .bento-video-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .bento-video-btn:hover { background: var(--chula-pink); border-color: var(--chula-pink); }
+    .bento-featured h2 { font-size: 1.32rem; font-weight: 700; line-height: 1.3; margin-bottom: 6px; }
+    .bento-featured p { font-size: 0.85rem; color: #D1D5DB; margin-bottom: 16px; }
+    .bento-featured-link { display: inline-flex; align-items: center; gap: 6px; color: #FFFFFF; text-decoration: none; font-size: 0.84rem; font-weight: 600; }
+
+    .bento-tile {
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 18px;
+      text-decoration: none;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.25s var(--ease-out-expo), border-color 0.2s, box-shadow 0.25s;
+    }
+
+    .bento-tile:hover { transform: translateY(-3px); border-color: var(--chula-pink); box-shadow: var(--shadow-hover); }
+    .bento-tile-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+
+    .bento-tile-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--chula-pink-soft);
+      color: var(--chula-pink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    .bento-tile-icon.green { background: var(--suthi-green-soft); color: var(--suthi-green); }
+    .bento-mini-tag { font-size: 0.68rem; font-weight: 700; padding: 2px 8px; border-radius: 9999px; background: #F3F4F6; color: var(--text-secondary); }
+    .bento-tile h3 { font-size: 0.96rem; font-weight: 700; margin-bottom: 3px; }
+    .bento-tile span { font-size: 0.78rem; color: var(--text-secondary); }
+
+    /* Hero Metrics Strip */
+    .hero-metrics-strip {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-color);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .metric-item { display: flex; align-items: baseline; gap: 12px; }
+    .metric-number { font-size: clamp(1.35rem, 2.2vw, 1.75rem); font-weight: 700; color: var(--text-main); line-height: 1; }
+    .metric-number span { color: var(--chula-pink); }
+    .metric-label { font-size: 0.84rem; color: var(--text-secondary); line-height: 1.35; }
+
+    /* Sections */
+    .page-section { padding: 64px 24px; }
+    .page-section.bg-tinted { background: var(--bg-gray); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); }
+    .section-inner { max-width: 1280px; margin: 0 auto; }
+
+    .section-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .section-heading { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; color: var(--text-main); line-height: 1.25; }
+    .section-sub { color: var(--text-secondary); font-size: 0.95rem; margin-top: 4px; }
+
+    /* News Carousel */
+    .news-carousel-track {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      padding-bottom: 8px;
+      scrollbar-width: none;
+    }
+
+    .news-carousel-track::-webkit-scrollbar { display: none; }
+
+    .chula-news-card {
+      flex: 0 0 282px;
+      scroll-snap-align: start;
+      background: var(--bg-white);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.25s var(--ease-out-expo), box-shadow 0.25s ease;
+    }
+
+    .chula-news-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+
+    .news-thumb {
+      position: relative;
+      height: 152px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .news-cat-badge { font-size: 0.7rem; font-weight: 700; color: #FFFFFF; padding: 3px 10px; border-radius: 9999px; width: fit-content; }
+    .news-thumb-excerpt { font-size: 0.78rem; color: #FFFFFF; line-height: 1.35; }
+    .news-card-body { padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between; flex-grow: 1; min-height: 155px; }
+    .news-card-title { font-size: 0.98rem; font-weight: 600; color: var(--text-main); line-height: 1.5; }
+    .news-card-meta { margin-top: 12px; padding-top: 10px; border-top: 1px solid #F3F4F6; font-size: 0.75rem; color: var(--text-muted); }
+
+    .carousel-controls-bar { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; }
+    .carousel-arrows { display: flex; gap: 10px; }
+
+    .arrow-pill-btn {
+      width: 48px;
+      height: 36px;
+      border-radius: 9999px;
+      border: 1px solid #9CA3AF;
+      background: var(--bg-white);
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .arrow-pill-btn:hover { border-color: var(--text-main); background: var(--text-main); color: #FFFFFF; }
+
+    /* Slideshow */
+    .gallery-theme-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+
+    .gallery-theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 9999px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-white);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .gallery-theme-btn.active { background: var(--text-main); border-color: var(--text-main); color: #FFFFFF; }
+
+    .slideshow-wrapper { background: #141416; border-radius: 24px; overflow: hidden; box-shadow: 0 20px 44px rgba(20, 20, 22, 0.14); border: 1px solid #27272A; }
+    .slideshow-stage { position: relative; width: 100%; height: clamp(300px, 48vw, 500px); overflow: hidden; background: #09090B; }
+
+    .slide-backdrop-blur {
+      position: absolute;
+      inset: -24px;
+      background-size: cover;
+      background-position: center;
+      filter: blur(26px) brightness(0.42);
+      z-index: 1;
+    }
+
+    .slide-main-image {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: opacity 0.45s ease;
+    }
+
+    .slide-main-image.fading { opacity: 0.25; }
+
+    .slideshow-top-hud { position: absolute; top: 18px; left: 20px; right: 20px; z-index: 4; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+
+    .slide-theme-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      background: rgba(20, 20, 22, 0.72);
+      color: #FFFFFF;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .hud-glass-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 9999px;
+      background: rgba(20, 20, 22, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .slide-nav-circle {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 4;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(20, 20, 22, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #FFFFFF;
+      cursor: pointer;
+    }
+
+    .slide-nav-circle.prev { left: 16px; }
+    .slide-nav-circle.next { right: 16px; }
+
+    .slideshow-caption-overlay {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 3;
+      padding: 32px 24px 18px;
+      background: linear-gradient(180deg, transparent 0%, rgba(12, 12, 14, 0.88) 100%);
+      color: #FFFFFF;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+    }
+
+    .slideshow-thumbs-strip { display: flex; gap: 10px; padding: 14px 18px; background: #18181B; overflow-x: auto; scrollbar-width: none; }
+    .slideshow-thumbs-strip::-webkit-scrollbar { display: none; }
+
+    .slide-thumb-btn {
+      flex: 0 0 92px;
+      height: 60px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      opacity: 0.55;
+      cursor: pointer;
+      padding: 0;
+      background: #09090B;
+    }
+
+    .slide-thumb-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .slide-thumb-btn.active { opacity: 1; border-color: var(--chula-pink); }
+
+    /* Structure & Staff Cards */
+    .exec-hero-card {
+      background: linear-gradient(135deg, #141416 0%, #261620 60%, #581838 100%);
+      color: #FFFFFF;
+      border-radius: 22px;
+      padding: 26px 28px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .exec-profile-left { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+
+    .exec-avatar-ring {
+      width: 72px;
+      height: 72px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--chula-pink) 0%, #F472B6 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .exec-role-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      background: rgba(222, 92, 142, 0.25);
+      border: 1px solid rgba(244, 114, 182, 0.45);
+      color: #FBCFE8;
+      margin-bottom: 6px;
+    }
+
+    .exec-name { font-size: clamp(1.25rem, 2.2vw, 1.6rem); font-weight: 700; color: #FFFFFF; }
+    .exec-sub-info { font-size: 0.88rem; color: #D1D5DB; margin-top: 4px; }
+
+    .exec-glass-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .exec-glass-link:hover { background: var(--chula-pink); border-color: var(--chula-pink); }
+
+    .units-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .pill-tabs { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .pill-tab-btn {
+      padding: 10px 20px;
+      border-radius: 9999px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-white);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 42px;
+    }
+
+    .pill-tab-btn.active { background: var(--chula-pink); border-color: var(--chula-pink); color: #FFFFFF; }
+
+    .unit-search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-white);
+      border: 1.5px solid var(--border-color);
+      border-radius: 9999px;
+      padding: 8px 18px;
+      width: min(100%, 380px);
+    }
+
+    .unit-search-input {
+      border: none;
+      outline: none;
+      background: transparent;
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    .org-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr)); gap: 16px; }
+
+    .org-person-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.25s var(--ease-out-expo), border-color 0.2s;
+    }
+
+    .org-person-card:hover { border-color: var(--chula-pink); transform: translateY(-3px); }
+
+    .org-card-top { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+
+    .org-mini-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--chula-pink-soft);
+      color: var(--chula-pink-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.92rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .org-mini-avatar.green { background: var(--suthi-green-soft); color: var(--suthi-green); }
+    .org-dept-label { font-size: 0.72rem; font-weight: 700; color: var(--chula-pink); margin-bottom: 2px; }
+    .org-dept-label.green { color: var(--suthi-green); }
+    .org-person-name { font-size: 0.98rem; font-weight: 700; color: var(--text-main); line-height: 1.35; }
+    .org-duties { font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 10px; }
+
+    .org-contact-foot {
+      padding-top: 8px;
+      border-top: 1px solid #F3F4F6;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .org-contact-foot a { color: var(--chula-pink-dark); text-decoration: none; font-weight: 600; }
+
+    /* Stats / Charts */
+    .stats-shell { background: var(--bg-white); border: 1px solid var(--border-color); border-radius: 22px; padding: 28px; box-shadow: var(--shadow-card); }
+    .latest-semester-spotlight { background: linear-gradient(135deg, #141416 0%, #241620 55%, #4C1631 100%); color: #FFFFFF; border-radius: 20px; padding: 24px; margin-bottom: 24px; }
+    .spotlight-kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
+    .spotlight-kpi-box { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 16px; padding: 16px; }
+    .spotlight-kpi-box.primary { background: linear-gradient(135deg, rgba(222, 92, 142, 0.36) 0%, rgba(222, 92, 142, 0.14) 100%); border-color: rgba(222, 92, 142, 0.58); }
+    .kpi-big-val { font-size: 1.75rem; font-weight: 800; color: #FFFFFF; margin-top: 4px; }
+    .kpi-sub-detail { font-size: 0.78rem; color: #D1D5DB; margin-top: 6px; }
+    .charts-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .chart-card { border: 1px solid var(--border-color); border-radius: 16px; padding: 20px; background: var(--bg-gray); min-width: 0; }
+    .chart-box { position: relative; width: 100%; height: 240px; }
+
+    /* FAQ */
+    .faq-list { display: flex; flex-direction: column; gap: 12px; max-width: 960px; margin: 0 auto; }
+    .faq-item { background: var(--bg-white); border: 1px solid var(--border-color); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-card); }
+    .faq-item.open { border-color: var(--chula-pink); }
+    .faq-question-btn { width: 100%; background: transparent; border: none; padding: 18px 22px; text-align: left; font-family: inherit; font-size: 1rem; font-weight: 600; color: var(--text-main); display: flex; justify-content: space-between; align-items: center; gap: 16px; cursor: pointer; }
+    .faq-q-left { display: flex; align-items: center; gap: 12px; }
+    .faq-q-badge { font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 9999px; background: var(--chula-pink-soft); color: var(--chula-pink-dark); white-space: nowrap; }
+    .faq-q-badge.green { background: var(--suthi-green-soft); color: var(--suthi-green); }
+    .faq-answer-panel { display: none; padding: 14px 22px 20px; color: var(--text-secondary); font-size: 0.94rem; line-height: 1.7; border-top: 1px solid #F3F4F6; }
+    .faq-item.open .faq-answer-panel { display: block; }
+
+    /* Floating Dock & Modals */
+    .floating-dock { position: fixed; right: 22px; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); z-index: 1500; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+    .back-to-top-btn { width: 46px; height: 46px; border-radius: 50%; background: var(--bg-white); color: var(--text-main); border: 1px solid var(--border-color); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); display: flex; align-items: center; justify-content: center; cursor: pointer; opacity: 0; visibility: hidden; transform: translateY(10px); transition: all 0.25s ease; }
+    .back-to-top-btn.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+    .quick-contact-menu { display: none; flex-direction: column; gap: 8px; background: #FFFFFF; border: 1px solid var(--border-color); border-radius: 20px; padding: 12px; min-width: 245px; box-shadow: 0 18px 40px rgba(20, 20, 22, 0.18); }
+    .quick-contact-menu.open { display: flex; }
+    .qc-link { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 12px; text-decoration: none; color: var(--text-main); font-size: 0.86rem; font-weight: 600; }
+    .qc-link:hover { background: var(--bg-gray); }
+    .qc-icon { width: 32px; height: 32px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #FFFFFF; font-size: 0.9rem; }
+    .quick-contact-fab { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 9999px; background: linear-gradient(135deg, var(--chula-pink) 0%, var(--chula-pink-dark) 100%); color: #FFFFFF; border: none; font-family: inherit; font-size: 0.9rem; font-weight: 700; cursor: pointer; box-shadow: 0 12px 28px rgba(222, 92, 142, 0.38); }
+
+    .modal-overlay { position: fixed; inset: 0; background: rgba(20, 20, 22, 0.75); backdrop-filter: blur(6px); z-index: 2000; display: none; align-items: center; justify-content: center; padding: 16px; }
+    .modal-overlay.active { display: flex; }
+    .modal-box { background: #FFFFFF; border-radius: 22px; width: 100%; max-width: 640px; max-height: 90vh; overflow-y: auto; padding: 28px; }
+    .lightbox-box { position: relative; max-width: 1080px; width: 100%; display: flex; flex-direction: column; align-items: center; }
+    .lightbox-box img { max-width: 100%; max-height: 80vh; border-radius: 16px; object-fit: contain; }
+    .lightbox-caption { color: #FFFFFF; margin-top: 14px; text-align: center; }
+
+    /* Footer */
+    footer { background: #141416; color: #D1D5DB; padding: 56px 24px 32px; font-size: 0.9rem; }
+    .footer-grid { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1.25fr 0.85fr 0.85fr 1.25fr; gap: 32px; padding-bottom: 36px; border-bottom: 1px solid #374151; }
+    .footer-title { color: #FFFFFF; font-size: 1.05rem; font-weight: 700; margin-bottom: 14px; }
+    .footer-list { list-style: none; }
+    .footer-list li { margin-bottom: 8px; }
+    .footer-list a { color: #9CA3AF; text-decoration: none; }
+    .footer-list a:hover { color: var(--chula-pink); }
+    .footer-contact-row { display: flex; align-items: flex-start; gap: 10px; color: #9CA3AF; font-size: 0.86rem; margin-bottom: 8px; }
+    .footer-contact-row i { color: var(--chula-pink); margin-top: 4px; width: 16px; }
+    .footer-contact-row a { color: #E5E7EB; text-decoration: none; }
+    .bts-access-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 10px; background: rgba(45, 138, 104, 0.22); border: 1px solid rgba(45, 138, 104, 0.45); color: #6EE7B7; font-size: 0.78rem; font-weight: 600; margin-bottom: 10px; }
+    .footer-map-box { width: 100%; height: 195px; border-radius: 14px; overflow: hidden; border: 1px solid #374151; }
+    .footer-map-box iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .footer-bottom { max-width: 1280px; margin: 22px auto 0; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 0.8rem; color: #9CA3AF; }
+
+    @media (max-width: 1120px) { .footer-grid { grid-template-columns: 1fr 1fr; } .spotlight-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 1024px) { .hero-main-grid { grid-template-columns: 1fr; gap: 32px; } .hero-metrics-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } .charts-row { grid-template-columns: 1fr; } }
+    @media (max-width: 960px) { .nav-menu-desktop { display: none; } .mobile-nav-actions { display: flex; } }
+    @media (max-width: 640px) {
+      .top-utility-bar { display: none; }
+      .nav-container { padding: 10px 16px; }
+      .nav-brand img { height: 36px; }
+      .nav-divider { display: none; }
+      .hero-modern { padding: 28px 16px 36px; }
+      .hero-bento { grid-template-columns: 1fr; }
+      .hero-metrics-strip, .spotlight-kpi-grid { grid-template-columns: 1fr; }
+      .page-section { padding: 44px 16px; }
+      .chula-news-card { flex: 0 0 84%; }
+      .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Utility Bar -->
+  <div class="top-utility-bar">
+    <div class="top-utility-inner">
+      <div>กลุ่มบริหารงานบุคคล โรงเรียนวัดสุทธิวราราม • Personnel Administration Division</div>
+      <div class="utility-links">
+        <a href="https://suthi.ac.th/department/personnel/" target="_blank" rel="noopener"><i class="fa-solid fa-users-gear"></i> หน้ากลุ่มบริหารงานบุคคล</a>
+        <a href="https://suthi.ac.th/teacher/service/" target="_blank" rel="noopener"><i class="fa-solid fa-id-card"></i> ระบบบริการครู</a>
+        <a href="https://suthi.ac.th/student/document-hr/" target="_blank" rel="noopener"><i class="fa-solid fa-file-lines"></i> เอกสาร HR นักเรียน</a>
+        <a href="mailto:sarabun@suthi.ac.th"><i class="fa-regular fa-envelope"></i> sarabun@suthi.ac.th</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky White Navbar -->
+  <nav class="navbar" id="mainNavbar">
+    <div class="nav-container">
+      <a href="#top" class="nav-brand">
+        <img src="https://suthi.ac.th/wp-content/uploads/2022/11/SUTHIWARARAM_SCHOOL_LOGO.png" alt="ตราโรงเรียนวัดสุทธิวราราม">
+        <div class="nav-divider"></div>
+        <div>
+          <div class="nav-title">กลุ่มบริหารงานบุคคล</div>
+          <div class="nav-subtitle">Personnel Administration Division</div>
+        </div>
+      </a>
+
+      <ul class="nav-menu-desktop" id="desktopNavMenu">
+        <li><a href="#news-section" class="nav-link" data-section="news-section">ประกาศ HR</a></li>
+        <li><a href="#gallery-section" class="nav-link" data-section="gallery-section">ภาพบรรยากาศ</a></li>
+        <li><a href="#organization-section" class="nav-link" data-section="organization-section">โครงสร้างงาน</a></li>
+        <li><a href="#staff-directory" class="nav-link" data-section="staff-directory">บุคลากร</a></li>
+        <li><a href="#structure-stats" class="nav-link" data-section="structure-stats">สรุปโครงสร้าง</a></li>
+        <li><a href="#faq-section" class="nav-link" data-section="faq-section">คำถามที่พบบ่อย</a></li>
+      </ul>
+
+      <div class="mobile-nav-actions">
+        <a href="https://suthi.ac.th/department/personnel/" target="_blank" rel="noopener" class="mobile-quick-grade-btn">
+          <i class="fa-solid fa-users-gear"></i> HR Suthi
+        </a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="เปิดเมนูนำทาง" aria-expanded="false">
+          <span class="hamburger-bars"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer-backdrop" id="mobileDrawerBackdrop" onclick="closeMobileDrawer()"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="เมนูหลักสำหรับมือถือ">
+    <div class="drawer-header">
+      <div class="drawer-brand-info">
+        <img src="https://suthi.ac.th/wp-content/uploads/2022/11/SUTHIWARARAM_SCHOOL_LOGO.png" alt="ตราโรงเรียนวัดสุทธิวราราม">
+        <div>
+          <div style="font-weight:700; font-size:0.98rem;">กลุ่มบริหารงานบุคคล</div>
+          <div style="font-size:0.74rem; color:#F9A8D4;">Personnel Administration Division</div>
+        </div>
+      </div>
+      <button type="button" class="drawer-close-btn" onclick="closeMobileDrawer()" aria-label="ปิดเมนู"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="drawer-section-label">ทางลัดกลุ่มบริหารงานบุคคล</div>
+      <div class="drawer-quick-grid">
+        <a href="https://suthi.ac.th/department/personnel/" target="_blank" rel="noopener" class="drawer-quick-tile">
+          <div class="drawer-quick-icon"><i class="fa-solid fa-users-gear"></i></div>
+          <strong>หน้า HR หลัก</strong>
+          <span>suthi.ac.th</span>
+        </a>
+        <a href="https://suthi.ac.th/teacher/service/" target="_blank" rel="noopener" class="drawer-quick-tile">
+          <div class="drawer-quick-icon green"><i class="fa-solid fa-certificate"></i></div>
+          <strong>วิทยฐานะ / DPA</strong>
+          <span>บริการครู</span>
+        </a>
+        <a href="https://suthi.ac.th/student/document-hr/" target="_blank" rel="noopener" class="drawer-quick-tile">
+          <div class="drawer-quick-icon"><i class="fa-solid fa-file-lines"></i></div>
+          <strong>เอกสาร HR</strong>
+          <span>สำหรับนักเรียน</span>
+        </a>
+        <a href="https://stvolunteer.vercel.app/" target="_blank" rel="noopener" class="drawer-quick-tile">
+          <div class="drawer-quick-icon green"><i class="fa-solid fa-hand-holding-heart"></i></div>
+          <strong>จิตอาสา</strong>
+          <span>ตรวจสอบชั่วโมง</span>
+        </a>
+      </div>
+
+      <div class="drawer-section-label">หมวดหมู่เนื้อหา</div>
+      <nav class="drawer-nav-list" id="mobileDrawerNavList">
+        <a href="#news-section" class="drawer-nav-item" onclick="closeMobileDrawer()">
+          <div class="drawer-nav-left"><div class="drawer-nav-icon"><i class="fa-solid fa-bullhorn"></i></div><div><div class="drawer-nav-title">ประกาศและผลงาน HR</div><div class="drawer-nav-sub">รับสมัครบุคลากรและวิทยฐานะ</div></div></div>
+        </a>
+        <a href="#gallery-section" class="drawer-nav-item" onclick="closeMobileDrawer()">
+          <div class="drawer-nav-left"><div class="drawer-nav-icon"><i class="fa-solid fa-images"></i></div><div><div class="drawer-nav-title">ภาพบรรยากาศ</div><div class="drawer-nav-sub">กิจกรรมบุคลากรและนักเรียน</div></div></div>
+        </a>
+        <a href="#organization-section" class="drawer-nav-item" onclick="closeMobileDrawer()">
+          <div class="drawer-nav-left"><div class="drawer-nav-icon"><i class="fa-solid fa-sitemap"></i></div><div><div class="drawer-nav-title">โครงสร้างงาน (25 งาน)</div><div class="drawer-nav-sub">แยก 4 กลุ่มภารกิจหลัก</div></div></div>
+        </a>
+        <a href="#staff-directory" class="drawer-nav-item" onclick="closeMobileDrawer()">
+          <div class="drawer-nav-left"><div class="drawer-nav-icon"><i class="fa-solid fa-address-book"></i></div><div><div class="drawer-nav-title">ทำเนียบบุคลากร HR</div><div class="drawer-nav-sub">ผู้รับผิดชอบและอีเมลติดต่อ</div></div></div>
+        </a>
+        <a href="#structure-stats" class="drawer-nav-item" onclick="closeMobileDrawer()">
+          <div class="drawer-nav-left"><div class="drawer-nav-icon"><i class="fa-solid fa-chart-column"></i></div><div><div class="drawer-nav-title">สรุปโครงสร้าง</div><div class="drawer-nav-sub">กราฟสัดส่วนงานและเบอร์ต่อ</div></div></div>
+        </a>
+        <a href="#faq-section" class="drawer-nav-item" onclick="closeMobileDrawer()">
+          <div class="drawer-nav-left"><div class="drawer-nav-icon"><i class="fa-solid fa-circle-question"></i></div><div><div class="drawer-nav-title">คำถามที่พบบ่อย</div><div class="drawer-nav-sub">ติดต่อ โทรสาร และเอกสาร</div></div></div>
+        </a>
+      </nav>
+    </div>
+
+    <div class="drawer-footer">
+      <a href="tel:022114192" class="drawer-call-btn"><i class="fa-solid fa-phone" style="color:var(--chula-pink);"></i> โทร 02-211-4192</a>
+      <a href="#footer-contact-map" onclick="closeMobileDrawer()" class="btn-pill-pink" style="padding:10px 14px; min-height:40px; border-radius:12px; font-size:0.84rem;"><i class="fa-solid fa-location-dot"></i> แผนที่</a>
+    </div>
+  </aside>
+
+  <!-- Hero -->
+  <header class="hero-modern" id="top">
+    <div class="hero-wrapper">
+      <div class="hero-main-grid">
+        <div>
+          <div class="status-pill">
+            <span class="pulse-dot"></span>
+            <span>PERSONNEL ADMINISTRATION • SUTHI HR</span>
+          </div>
+
+          <h1 class="hero-display-title">
+            กลุ่มบริหารงานบุคคล<br>
+            <span class="highlight-pink">Personnel Administration</span>
+          </h1>
+
+          <p class="hero-lead">
+            ดูแลงานบริหารทรัพยากรบุคคล อัตรากำลัง วิทยฐานะ ทะเบียนประวัติ การเลื่อนเงินเดือน เครื่องราชอิสริยาภรณ์ พร้อมกลุ่มงานส่งเสริมพัฒนานักเรียน ระบบดูแลช่วยเหลือ และวินัยความประพฤติ
+          </p>
+
+          <div class="hero-search-box">
+            <div class="hero-search-input-wrap">
+              <i class="fa-solid fa-magnifying-glass" style="color:#9CA3AF; margin-right:10px;"></i>
+              <input type="text" id="heroQuickSearch" class="hero-search-input" placeholder="ค้นหางานบุคคล วิทยฐานะ สภานักเรียน หรือชื่อบุคลากร..." autocomplete="off">
+              <button type="button" class="hero-search-btn" onclick="triggerHeroSearch()">ค้นหา <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+            <div class="search-results-dropdown" id="heroSearchResults"></div>
+          </div>
+
+          <div class="smart-chips">
+            <a href="#organization-section" class="smart-chip"><i class="fa-solid fa-sitemap" style="color:var(--chula-pink);"></i> โครงสร้าง 25 งาน</a>
+            <a href="#staff-directory" class="smart-chip"><i class="fa-solid fa-users" style="color:var(--suthi-green);"></i> ทำเนียบบุคลากร HR</a>
+            <a href="https://suthi.ac.th/teacher/service/" target="_blank" rel="noopener" class="smart-chip"><i class="fa-solid fa-certificate" style="color:var(--chula-pink);"></i> วิทยฐานะ / DPA</a>
+            <a href="https://suthi.ac.th/department/personnel/" target="_blank" rel="noopener" class="smart-chip"><i class="fa-solid fa-globe" style="color:#4B5563;"></i> เว็บไซต์หลัก HR</a>
+          </div>
+        </div>
+
+        <div class="hero-bento">
+          <div class="bento-featured">
+            <div>
+              <div class="bento-top-row">
+                <span class="bento-badge-pink">HR & STUDENT AFFAIRS</span>
+                <a href="https://suthi.ac.th/department/personnel/" target="_blank" rel="noopener" class="bento-video-btn">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> suthi.ac.th/department/personnel/
+                </a>
+              </div>
+              <h2>บริหารบุคลากรและส่งเสริมคุณภาพผู้เรียน</h2>
+              <p>เบอร์ภายใน: ต่อ 401 ห้องรองฯ กลุ่มบริหารงานบุคคลฯ • ต่อ 402 สำนักงานกลุ่มบริหารงานบุคคลฯ</p>
+            </div>
+            <div>
+              <a href="#organization-section" class="bento-featured-link">สำรวจโครงสร้างงานทั้งหมด <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+          </div>
+
+          <a href="#organization-section" class="bento-tile">
+            <div class="bento-tile-head"><div class="bento-tile-icon"><i class="fa-solid fa-id-badge"></i></div><span class="bento-mini-tag">HR CORE</span></div>
+            <div><h3>งานบุคคล & วิทยฐานะ</h3><span>อัตรากำลัง เงินเดือน เครื่องราชฯ</span></div>
+          </a>
+
+          <a href="#organization-section" class="bento-tile">
+            <div class="bento-tile-head"><div class="bento-tile-icon green"><i class="fa-solid fa-user-graduate"></i></div><span class="bento-mini-tag">STUDENT</span></div>
+            <div><h3>ส่งเสริมพัฒนานักเรียน</h3><span>สภานักเรียน คณะสี นศท.</span></div>
+          </a>
+
+          <a href="#organization-section" class="bento-tile">
+            <div class="bento-tile-head"><div class="bento-tile-icon"><i class="fa-solid fa-heart-pulse"></i></div><span class="bento-mini-tag">CARE</span></div>
+            <div><h3>ระบบดูแลช่วยเหลือ</h3><span>ชั้นเรียน ป้องกันสารเสพติด</span></div>
+          </a>
+
+          <a href="#organization-section" class="bento-tile">
+            <div class="bento-tile-head"><div class="bento-tile-icon green"><i class="fa-solid fa-shield-halved"></i></div><span class="bento-mini-tag">DISCIPLINE</span></div>
+            <div><h3>วินัยและความประพฤติ</h3><span>ระเบียบวินัย คุณธรรมจริยธรรม</span></div>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-metrics-strip">
+        <div class="metric-item"><div class="metric-number">25<span>งาน</span></div><div class="metric-label">รายการงานในโครงสร้าง<br>กลุ่มบริหารงานบุคคล</div></div>
+        <div class="metric-item"><div class="metric-number">4<span>กลุ่ม</span></div><div class="metric-label">ภารกิจหลัก HR พัฒนานักเรียน<br>ดูแลช่วยเหลือ และวินัย</div></div>
+        <div class="metric-item"><div class="metric-number">401<span>/402</span></div><div class="metric-label">เบอร์ต่อภายใน<br>ห้องรองฯ และสำนักงาน HR</div></div>
+        <div class="metric-item"><div class="metric-number">BTS</div><div class="metric-label">สถานีสะพานตากสิน<br>โรงเรียนวัดสุทธิวราราม</div></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Section 1: ประกาศและผลงานกลุ่มบริหารงานบุคคล -->
+  <section class="page-section bg-tinted" id="news-section">
+    <div class="section-inner">
+      <div class="section-top-bar">
+        <div>
+          <h2 class="section-heading">ประกาศและผลงานกลุ่มบริหารงานบุคคล</h2>
+          <p class="section-sub">สรุปประกาศสำคัญและบริการที่เกี่ยวข้องจาก suthi.ac.th</p>
+        </div>
+        <a href="https://suthi.ac.th/department/personnel/" target="_blank" rel="noopener" class="btn-pill-outline">ดูทั้งหมดบน suthi.ac.th <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+      </div>
+
+      <div class="news-carousel-track" id="newsCarouselTrack"></div>
+
+      <div class="carousel-controls-bar">
+        <div style="font-size:0.82rem; color:var(--text-secondary);">เลื่อนซ้าย-ขวาเพื่อดูประกาศและระบบงาน</div>
+        <div class="carousel-arrows">
+          <button type="button" class="arrow-pill-btn" id="prevNewsBtn" aria-label="ก่อนหน้า"><i class="fa-solid fa-arrow-left"></i></button>
+          <button type="button" class="arrow-pill-btn" id="nextNewsBtn" aria-label="ถัดไป"><i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: ภาพบรรยากาศ -->
+  <section class="page-section" id="gallery-section">
+    <div class="section-inner">
+      <div class="section-top-bar">
+        <div>
+          <h2 class="section-heading">ภาพบรรยากาศการดำเนินงาน</h2>
+          <p class="section-sub">การบริหารงานบุคคล กิจกรรมส่งเสริมผู้เรียน และการทำงานร่วมกับเครือข่าย</p>
+        </div>
+      </div>
+
+      <div class="gallery-theme-pills">
+        <button type="button" class="gallery-theme-btn active" id="btnGalleryHr" onclick="switchGalleryTheme('hr')">
+          <i class="fa-solid fa-users-gear"></i> งานบุคคลและพัฒนาบุคลากร
+        </button>
+        <button type="button" class="gallery-theme-btn" id="btnGalleryStudent" onclick="switchGalleryTheme('student')">
+          <i class="fa-solid fa-user-graduate"></i> กิจกรรมนักเรียนและวินัย
+        </button>
+      </div>
+
+      <div class="slideshow-wrapper">
+        <div class="slideshow-stage">
+          <div class="slide-backdrop-blur" id="slideBackdropBlur"></div>
+          <img id="slideMainImage" class="slide-main-image" src="" alt="ภาพบรรยากาศกลุ่มบริหารงานบุคคล" referrerpolicy="no-referrer">
+
+          <div class="slideshow-top-hud">
+            <div class="slide-theme-tag"><i class="fa-solid fa-camera" style="color:var(--chula-pink);"></i> <span id="slideThemeLabel">งานบุคคลและพัฒนาบุคลากร</span></div>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="hud-glass-btn" id="toggleAutoSlideBtn" onclick="toggleAutoSlide()"><i class="fa-solid fa-pause" id="autoSlideIcon"></i> <span id="autoSlideText">เล่นอัตโนมัติ</span></button>
+              <button type="button" class="hud-glass-btn" onclick="openPhotoLightbox()"><i class="fa-solid fa-expand"></i> ขยายเต็มจอ</button>
+            </div>
+          </div>
+
+          <button type="button" class="slide-nav-circle prev" onclick="stepSlide(-1)" aria-label="ภาพก่อนหน้า"><i class="fa-solid fa-chevron-left"></i></button>
+          <button type="button" class="slide-nav-circle next" onclick="stepSlide(1)" aria-label="ภาพถัดไป"><i class="fa-solid fa-chevron-right"></i></button>
+
+          <div class="slideshow-caption-overlay">
+            <div>
+              <div class="slide-caption-title" id="slideCaptionTitle">งานบุคคลและพัฒนาบุคลากร</div>
+              <div class="slide-caption-sub">กลุ่มบริหารงานบุคคล โรงเรียนวัดสุทธิวราราม</div>
+            </div>
+            <div id="slideCounterBadge" style="font-size:0.85rem; font-weight:700; background:rgba(255,255,255,0.14); padding:5px 14px; border-radius:9999px;">1 / 2</div>
+          </div>
+        </div>
+        <div class="slideshow-thumbs-strip" id="slideshowThumbsStrip"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: โครงสร้างงานกลุ่มบริหารงานบุคคล -->
+  <section class="page-section bg-tinted" id="organization-section">
+    <div class="section-inner">
+      <div class="section-top-bar">
+        <div>
+          <h2 class="section-heading">โครงสร้างงานกลุ่มบริหารงานบุคคล</h2>
+          <p class="section-sub">ครอบคลุมงานสำนักงาน HR วิทยฐานะ กลุ่มงานส่งเสริมพัฒนานักเรียน ระบบดูแลช่วยเหลือ และวินัยความประพฤติ</p>
+        </div>
+      </div>
+
+      <div class="units-toolbar">
+        <div class="pill-tabs">
+          <button type="button" class="pill-tab-btn active" onclick="filterUnits('all', this)">ทั้งหมด (25 งาน)</button>
+          <button type="button" class="pill-tab-btn" onclick="filterUnits('hr', this)">งานบุคคลและพัฒนาบุคลากร</button>
+          <button type="button" class="pill-tab-btn" onclick="filterUnits('student-dev', this)">ส่งเสริมพัฒนานักเรียน</button>
+          <button type="button" class="pill-tab-btn" onclick="filterUnits('care', this)">ดูแลช่วยเหลือนักเรียน</button>
+          <button type="button" class="pill-tab-btn" onclick="filterUnits('discipline', this)">วินัยและความประพฤติ</button>
+        </div>
+
+        <div class="unit-search-wrap">
+          <i class="fa-solid fa-magnifying-glass" style="color:#9CA3AF;"></i>
+          <input type="search" id="unitSearchInput" class="unit-search-input" placeholder="ค้นหางาน เช่น วิทยฐานะ, สภานักเรียน, วินัย...">
+        </div>
+      </div>
+
+      <div class="org-grid" id="hrUnitsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Section 4: ทำเนียบบุคลากร (อ้างอิงจาก suthi.ac.th/department/personnel/) -->
+  <section class="page-section" id="staff-directory">
+    <div class="section-inner">
+      <div class="section-top-bar">
+        <div>
+          <h2 class="section-heading">ทำเนียบบุคลากรและผู้รับผิดชอบ</h2>
+          <p class="section-sub">ข้อมูลบุคลากรที่ปรากฏบนหน้ากลุ่มบริหารงานบุคคล โรงเรียนวัดสุทธิวราราม (suthi.ac.th/department/personnel/)</p>
+        </div>
+        <a href="https://suthi.ac.th/department/personnel/" target="_blank" rel="noopener" class="btn-pill-outline">ดูทำเนียบฉบับเต็ม <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+      </div>
+
+      <div class="exec-hero-card">
+        <div class="exec-profile-left">
+          <div class="exec-avatar-ring">HR</div>
+          <div>
+            <div class="exec-role-badge"><i class="fa-solid fa-phone-volume"></i> ช่องทางติดต่อกลุ่มบริหารงานบุคคล</div>
+            <h3 class="exec-name">โทร. 02-211-4192, 02-211-6709</h3>
+            <div class="exec-sub-info">ต่อ 401 ห้องรองฯ กลุ่มบริหารงานบุคคลฯ • ต่อ 402 สำนักงานกลุ่มบริหารงานบุคคลฯ • สารบรรณกลาง: sarabun@suthi.ac.th</div>
+          </div>
+        </div>
+        <a href="mailto:sarabun@suthi.ac.th" class="exec-glass-link"><i class="fa-regular fa-envelope"></i> sarabun@suthi.ac.th</a>
+      </div>
+
+      <div class="org-grid" id="hrStaffGrid"></div>
+    </div>
+  </section>
+
+  <!-- Section 5: สรุปโครงสร้าง -->
+  <section class="page-section bg-tinted" id="structure-stats">
+    <div class="section-inner">
+      <div class="section-top-bar">
+        <div>
+          <h2 class="section-heading">สรุปโครงสร้างกลุ่มบริหารงานบุคคล</h2>
+          <p class="section-sub">สัดส่วนรายการงานแยกตามกลุ่มภารกิจ</p>
+        </div>
+      </div>
+
+      <div class="stats-shell">
+        <div class="latest-semester-spotlight">
+          <h3 style="font-size:1.35rem; font-weight:700;">ภาพรวม 4 กลุ่มภารกิจ (รวม 25 รายการงาน)</h3>
+          <div class="spotlight-kpi-grid">
+            <div class="spotlight-kpi-box primary"><div style="font-size:0.82rem; color:#FBCFE8;">งานบุคคลและพัฒนาบุคลากร</div><div class="kpi-big-val">9 งาน</div><div class="kpi-sub-detail">อัตรากำลัง วิทยฐานะ เงินเดือน เครื่องราชฯ</div></div>
+            <div class="spotlight-kpi-box"><div style="font-size:0.82rem; color:#E5E7EB;">ส่งเสริมพัฒนานักเรียน</div><div class="kpi-big-val">6 งาน</div><div class="kpi-sub-detail">สภานักเรียน คณะสี นศท. เครือข่ายผู้ปกครอง</div></div>
+            <div class="spotlight-kpi-box"><div style="font-size:0.82rem; color:#E5E7EB;">ดูแลช่วยเหลือนักเรียน</div><div class="kpi-big-val">5 งาน</div><div class="kpi-sub-detail">ระบบดูแลฯ ชั้นเรียน ป้องกันสารเสพติด ทัศนศึกษา</div></div>
+            <div class="spotlight-kpi-box"><div style="font-size:0.82rem; color:#E5E7EB;">วินัยและความประพฤติ</div><div class="kpi-big-val">5 งาน</div><div class="kpi-sub-detail">ระเบียบวินัย คุณธรรม และงานที่ได้รับมอบหมาย</div></div>
+          </div>
+        </div>
+
+        <div class="charts-row">
+          <div class="chart-card"><h3 style="font-size:0.96rem; font-weight:700; margin-bottom:12px;">จำนวนรายการงานแยกตามกลุ่ม</h3><div class="chart-box"><canvas id="hrBarChart"></canvas></div></div>
+          <div class="chart-card"><h3 style="font-size:0.96rem; font-weight:700; margin-bottom:12px;">สัดส่วนโครงสร้างกลุ่มบริหารงานบุคคล</h3><div class="chart-box"><canvas id="hrDoughnutChart"></canvas></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: FAQ -->
+  <section class="page-section" id="faq-section">
+    <div class="section-inner">
+      <div class="section-top-bar" style="max-width:960px; margin:0 auto 24px;">
+        <div>
+          <h2 class="section-heading">คำถามที่พบบ่อย (FAQ)</h2>
+          <p class="section-sub">ข้อมูลติดต่อและการเข้าถึงเอกสารของกลุ่มบริหารงานบุคคล</p>
+        </div>
+      </div>
+
+      <div class="faq-list" id="faqAccordionList">
+        <div class="faq-item open">
+          <button type="button" class="faq-question-btn" onclick="toggleFaq(this)">
+            <div class="faq-q-left"><span class="faq-q-badge">การติดต่อ</span><span>ติดต่อกลุ่มบริหารงานบุคคลและสำนักงานได้ทางใด?</span></div>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer-panel">โทรศัพท์ <strong>02-211-4192</strong> หรือ <strong>02-211-6709</strong> (ต่อ 401 ห้องรองฯ กลุ่มบริหารงานบุคคลฯ / ต่อ 402 สำนักงานกลุ่มบริหารงานบุคคลฯ) หรืออีเมลสารบรรณกลาง <strong>sarabun@suthi.ac.th</strong></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-question-btn" onclick="toggleFaq(this)">
+            <div class="faq-q-left"><span class="faq-q-badge green">วิทยฐานะ</span><span>ดูข้อมูลระบบบริการครูและเอกสาร HR นักเรียนได้ที่ไหน?</span></div>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer-panel">สามารถตรวจสอบระบบบริการครูและงานพัฒนาบุคลากรได้ที่ <a href="https://suthi.ac.th/teacher/service/" target="_blank" rel="noopener" style="color:var(--chula-pink-dark); font-weight:600;">suthi.ac.th/teacher/service/</a> และเอกสารสำหรับนักเรียนได้ที่ <a href="https://suthi.ac.th/student/document-hr/" target="_blank" rel="noopener" style="color:var(--chula-pink-dark); font-weight:600;">suthi.ac.th/student/document-hr/</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating Dock -->
+  <div class="floating-dock">
+    <button type="button" class="back-to-top-btn" id="backToTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="เลื่อนกลับด้านบน"><i class="fa-solid fa-arrow-up"></i></button>
+    <div class="quick-contact-menu" id="quickContactMenu">
+      <a href="https://suthi.ac.th/department/personnel/" target="_blank" rel="noopener" class="qc-link"><span class="qc-icon" style="background:#DE5C8E;"><i class="fa-solid fa-globe"></i></span><span>suthi.ac.th/department/personnel/</span></a>
+      <a href="tel:022114192" class="qc-link"><span class="qc-icon" style="background:#2D8A68;"><i class="fa-solid fa-phone"></i></span><span>โทร 02-211-4192 (ต่อ 401/402)</span></a>
+      <a href="mailto:sarabun@suthi.ac.th" class="qc-link"><span class="qc-icon" style="background:#141416;"><i class="fa-regular fa-envelope"></i></span><span>sarabun@suthi.ac.th</span></a>
+    </div>
+    <button type="button" class="quick-contact-fab" onclick="document.getElementById('quickContactMenu').classList.toggle('open')"><i class="fa-solid fa-headset"></i> <span>ติดต่อด่วน</span></button>
+  </div>
+
+  <!-- Modals -->
+  <div class="modal-overlay" id="articleReaderModal" onclick="if(event.target===this) this.classList.remove('active')">
+    <div class="modal-box" id="articleReaderContent"></div>
+  </div>
+
+  <div class="modal-overlay" id="photoLightboxModal" onclick="if(event.target===this) this.classList.remove('active')">
+    <div class="lightbox-box">
+      <button type="button" onclick="document.getElementById('photoLightboxModal').classList.remove('active')" style="position:absolute; top:-44px; right:0; background:rgba(255,255,255,0.16); color:#fff; border:none; width:38px; height:38px; border-radius:50%; font-size:1.1rem; cursor:pointer;"><i class="fa-solid fa-xmark"></i></button>
+      <img id="lightboxImage" src="" alt="ภาพขยาย" referrerpolicy="no-referrer">
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer id="footer-contact-map">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-title">กลุ่มบริหารงานบุคคล โรงเรียนวัดสุทธิวราราม</div>
+        <p style="color:#9CA3AF; margin-bottom:12px; font-size:0.86rem;">Personnel Administration Division<br>สำนักงานเขตพื้นที่การศึกษามัธยมศึกษากรุงเทพมหานคร เขต 2</p>
+        <div class="footer-contact-row"><i class="fa-solid fa-location-dot"></i><span>เลขที่ 252 ถนนเจริญกรุง แขวงยานนาวา เขตสาทร กรุงเทพมหานคร 10120</span></div>
+        <div class="footer-contact-row"><i class="fa-solid fa-phone"></i><span>โทรศัพท์: <a href="tel:022114192">02-211-4192</a>, <a href="tel:022116709">02-211-6709</a> (ต่อ 401/402)</span></div>
+        <div class="footer-contact-row"><i class="fa-regular fa-envelope"></i><span>สารบรรณกลาง: <a href="mailto:sarabun@suthi.ac.th">sarabun@suthi.ac.th</a></span></div>
+      </div>
+
+      <div>
+        <div class="footer-title">ลิงก์ที่เกี่ยวข้อง</div>
+        <ul class="footer-list">
+          <li><a href="https://suthi.ac.th/department/personnel/" target="_blank" rel="noopener">กลุ่มบริหารงานบุคคล (suthi.ac.th)</a></li>
+          <li><a href="https://suthi.ac.th/teacher/service/" target="_blank" rel="noopener">ระบบบริการครูและบุคลากร</a></li>
+          <li><a href="https://suthi.ac.th/student/document-hr/" target="_blank" rel="noopener">เอกสาร HR สำหรับนักเรียน</a></li>
+          <li><a href="https://stvolunteer.vercel.app/" target="_blank" rel="noopener">ตรวจสอบชั่วโมงจิตอาสา</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-title">โครงสร้างในหน้า</div>
+        <ul class="footer-list">
+          <li><a href="#organization-section">โครงสร้าง 25 งาน</a></li>
+          <li><a href="#staff-directory">ทำเนียบบุคลากร</a></li>
+          <li><a href="#structure-stats">สรุปโครงสร้าง</a></li>
+          <li><a href="#faq-section">คำถามที่พบบ่อย</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-title">แผนที่เดินทาง (BTS สะพานตากสิน)</div>
+        <div class="bts-access-badge"><i class="fa-solid fa-train-subway"></i> เชื่อมต่อ BTS สะพานตากสิน (เดิน 5 นาที)</div>
+        <div class="footer-map-box">
+          <iframe src="https://maps.google.com/maps?q=%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%AA%E0%B8%B8%E0%B8%97%E0%B8%98%E0%B8%B4%E0%B8%A7%E0%B8%A3%E0%B8%B2%E0%B8%A3%E0%B8%B2%E0%B8%A1&t=&z=16&ie=UTF8&iwloc=&output=embed" title="แผนที่โรงเรียนวัดสุทธิวราราม" loading="lazy"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>© 2026 กลุ่มบริหารงานบุคคล โรงเรียนวัดสุทธิวราราม</div>
+      <div>suthi.ac.th/department/personnel/</div>
+    </div>
+  </footer>
+
+  <script>
+    const hrUnits = [
+      { name: "งานสำนักงานบริหารกลุ่มฯ", group: "hr", tag: "งานบุคคล" },
+      { name: "งานพัฒนาบุคลากร", group: "hr", tag: "งานบุคคล" },
+      { name: "งานบุคลากร", group: "hr", tag: "งานบุคคล" },
+      { name: "งานวางแผนอัตรากำลัง/จัดสรรอัตรากำลัง", group: "hr", tag: "งานบุคคล" },
+      { name: "การสรรหาบรรจุและแต่งตั้ง/การลาทุกประเภท/การลาออก", group: "hr", tag: "งานบุคคล" },
+      { name: "การเปลี่ยนตำแหน่งให้สูงขึ้น/ส่งเสริมประเมินวิทยฐานะ", group: "hr", tag: "งานบุคคล" },
+      { name: "การจัดทำทะเบียนประวัติ", group: "hr", tag: "งานบุคคล" },
+      { name: "การเลื่อนเงินเดือน", group: "hr", tag: "งานบุคคล" },
+      { name: "การเสนอพระราชทานเครื่องราชอิสริยาภรณ์", group: "hr", tag: "งานบุคคล" },
+      { name: "การประเมินผลการปฏิบัติงาน/การดำเนินการทางวินัยและการลงโทษ", group: "discipline", tag: "วินัย" },
+      { name: "กลุ่มงานส่งเสริมพัฒนานักเรียน", group: "student-dev", tag: "พัฒนานักเรียน" },
+      { name: "งานคณะกรรมการนักเรียนและสภานักเรียน", group: "student-dev", tag: "พัฒนานักเรียน" },
+      { name: "งานองค์กรคณะสี", group: "student-dev", tag: "พัฒนานักเรียน" },
+      { name: "งานกิจกรรมนักศึกษาวิชาทหาร", group: "student-dev", tag: "พัฒนานักเรียน" },
+      { name: "งานเครือข่ายผู้ปกครอง", group: "student-dev", tag: "พัฒนานักเรียน" },
+      { name: "งานกิจกรรมพิเศษ", group: "student-dev", tag: "พัฒนานักเรียน" },
+      { name: "กลุ่มงานส่งเสริมระบบดูแลช่วยเหลือนักเรียน", group: "care", tag: "ดูแลช่วยเหลือ" },
+      { name: "งานระบบดูแลช่วยเหลือนักเรียน", group: "care", tag: "ดูแลช่วยเหลือ" },
+      { name: "งานดูแลระดับชั้นเรียน", group: "care", tag: "ดูแลช่วยเหลือ" },
+      { name: "งานสืบข้อเท็จจริงและงานป้องกันสารเสพติด", group: "care", tag: "ดูแลช่วยเหลือ" },
+      { name: "งานส่งเสริมความร่วมมือสัมพันธ์ชุมชน", group: "care", tag: "ดูแลช่วยเหลือ" },
+      { name: "งานทัศนศึกษาแหล่งเรียนรู้นอกโรงเรียน", group: "care", tag: "ดูแลช่วยเหลือ" },
+      { name: "กลุ่มงานส่งเสริมวินัยความประพฤติ", group: "discipline", tag: "วินัย" },
+      { name: "งานระเบียบวินัยและความประพฤติ", group: "discipline", tag: "วินัย" },
+      { name: "งานส่งเสริมคุณธรรมจริยธรรม และงานอื่น ๆ ที่ได้รับมอบหมาย", group: "discipline", tag: "วินัย" }
+    ];
+
+    const hrStaff = [
+      { role: "หัวหน้างานบุคคล", name: "นางสุวิมล จันสุภาเสน", email: "suwimon_j@suthi.ac.th" },
+      { role: "งานบุคคล", name: "นางสาวรุจีพร โสภา", email: "rajeeporn_s@suthi.ac.th" },
+      { role: "งานบุคคล", name: "นางสาวธมลพร จันทร์มณี", email: "thamolporn_j@suthi.ac.th" },
+      { role: "งานบุคคล", name: "นางสาวภัสสรา เลาหสิริปัญญา", email: "patsara_l@suthi.ac.th" },
+      { role: "หัวหน้างานพัฒนาบุคลากร", name: "นายบัณฑิต ปาริฉัตรกานน", email: "bundit_p@suthi.ac.th" },
+      { role: "งานพัฒนาบุคลากร", name: "นายณัฐวุฒิ เติมสังข์", email: "natthawoot_t@suthi.ac.th" },
+      { role: "งานพัฒนาบุคลากร", name: "นางสาวชนนาถ ด้วยคุ้มเกล้า", email: "chananat_d@suthi.ac.th" },
+      { role: "งานพัฒนาบุคลากร", name: "นางสาวโสภาพร พระมล", email: "sopaporn_p@suthi.ac.th" },
+      { role: "งานพัฒนาบุคลากร", name: "นายอุเทน ทรัพย์สิริไพบูลย์", email: "uten_s@suthi.ac.th" },
+      { role: "งานพัฒนาบุคลากร", name: "นางสาวภัทรานิษฐ์ ดิลกกุลวรศิษฐ์", email: "pattrani_d@suthi.ac.th" },
+      { role: "หัวหน้างานยกย่องเชิดชูเกียรติ", name: "นางสาวอุญชุลี ธาตุวิสัย", email: "" },
+      { role: "หัวหน้างานองค์กรคณะสี", name: "นางสาวสุจิตรา สุขชู", email: "" },
+      { role: "หัวหน้างานครูที่ปรึกษา", name: "นางอรวรรณ ประดับจันทร์", email: "" },
+      { role: "หัวหน้างานสารวัตนักเรียน", name: "นางขวัญจฤตต์ แมนชิลล์", email: "" }
+    ];
+
+    let activeUnitFilter = "all";
+
+    function renderUnits() {
+      const q = (document.getElementById("unitSearchInput").value || "").trim().toLowerCase();
+      const filtered = hrUnits.filter(u => (activeUnitFilter === "all" || u.group === activeUnitFilter) && (!q || u.name.toLowerCase().includes(q) || u.tag.toLowerCase().includes(q)));
+      document.getElementById("hrUnitsGrid").innerHTML = filtered.map((u, idx) => `
+        <div class="org-person-card">
+          <div>
+            <div class="org-card-top">
+              <div class="org-mini-avatar ${u.group === "care" ? "green" : ""}">${idx + 1}</div>
+              <div><div class="org-dept-label ${u.group === "care" ? "green" : ""}">${u.tag}</div><h3 class="org-person-name">${u.name}</h3></div>
+            </div>
+          </div>
+          <div class="org-contact-foot"><span>กลุ่มบริหารงานบุคคล</span><a href="https://suthi.ac.th/department/personnel/" target="_blank" rel="noopener">รายละเอียด <i class="fa-solid fa-arrow-right"></i></a></div>
+        </div>
+      `).join("");
+    }
+
+    function filterUnits(group, btn) {
+      activeUnitFilter = group;
+      document.querySelectorAll("#organization-section .pill-tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderUnits();
+    }
+
+    document.getElementById("unitSearchInput").addEventListener("input", renderUnits);
+
+    document.getElementById("hrStaffGrid").innerHTML = hrStaff.map(s => `
+      <div class="org-person-card">
+        <div>
+          <div class="org-dept-label">${s.role}</div>
+          <h3 class="org-person-name">${s.name}</h3>
+        </div>
+        <div class="org-contact-foot">
+          <span>โรงเรียนวัดสุทธิวราราม</span>
+          ${s.email ? `<a href="mailto:${s.email}"><i class="fa-regular fa-envelope"></i> ${s.email}</a>` : `<span>suthi.ac.th</span>`}
+        </div>
+      </div>
+    `).join("");
+
+    const hrNews = [
+      { title: "ประกาศรับสมัครคัดเลือกบุคลากรและเจ้าหน้าที่", cat: "รับสมัครงาน", color: "#DE5C8E", desc: "ติดตามประกาศรับสมัครลูกจ้างชั่วคราวและบุคลากรบนเว็บไซต์หลักโรงเรียน", url: "https://suthi.ac.th/department/personnel/" },
+      { title: "การส่งเสริมและประเมินวิทยฐานะ (DPA)", cat: "พัฒนาบุคลากร", color: "#2D8A68", desc: "เชื่อมโยงระบบบริการครูและบุคลากรทางการศึกษาของโรงเรียนวัดสุทธิวราราม", url: "https://suthi.ac.th/teacher/service/" },
+      { title: "เอกสารกลุ่มบริหารงานบุคคลสำหรับนักเรียน", cat: "เอกสาร HR", color: "#141416", desc: "ตรวจสอบเอกสารและข้อมูลการนับรุ่นนักเรียนของโรงเรียน", url: "https://suthi.ac.th/student/document-hr/" }
+    ];
+
+    document.getElementById("newsCarouselTrack").innerHTML = hrNews.map((n, i) => `
+      <article class="chula-news-card" onclick="openNews(${i})">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#141416 0%,${n.color} 100%);">
+          <span class="news-cat-badge" style="background:${n.color};">${n.cat}</span>
+          <div class="news-thumb-excerpt">${n.desc}</div>
+        </div>
+        <div class="news-card-body">
+          <h3 class="news-card-title">${n.title}</h3>
+          <div class="news-card-meta">กลุ่มบริหารงานบุคคล • suthi.ac.th</div>
+        </div>
+      </article>
+    `).join("");
+
+    function openNews(i) {
+      const n = hrNews[i];
+      document.getElementById("articleReaderContent").innerHTML = `
+        <h2 style="font-size:1.3rem; font-weight:700; margin-bottom:10px;">${n.title}</h2>
+        <p style="color:var(--text-secondary); margin-bottom:18px;">${n.desc}</p>
+        <div style="display:flex; justify-content:flex-end; gap:10px;">
+          <button type="button" onclick="document.getElementById('articleReaderModal').classList.remove('active')" class="btn-pill-outline">ปิด</button>
+          <a href="${n.url}" target="_blank" rel="noopener" class="btn-pill-pink">เปิดหน้าเว็บ</a>
+        </div>
+      `;
+      document.getElementById("articleReaderModal").classList.add("active");
+    }
+
+    const galleryData = {
+      hr: { label: "งานบุคคลและพัฒนาบุคลากร", imgs: [
+        { url: "https://suthi.ac.th/wp-content/uploads/2022/11/SUTHIWARARAM_SCHOOL_LOGO.png", cap: "ตราโรงเรียนวัดสุทธิวราราม • กลุ่มบริหารงานบุคคล" },
+        { url: "https://lh3.googleusercontent.com/pw/AP1GczPY4WJcFG0PmUqq9kewiRhGF_K02-O9rcOojkovLWfULlN4rhnnbWBt6aL1-JAwhNFeU_jtWpY2bMTBepm-955KKddergiT0i4FaKl19Cmct6ltoO_BZdOkAQFQjaVn4YoZeKdtCvWD_99I-dmNk2yKUg=w1470-h826-s-no-gm?authuser=0", cap: "การประชุมวางแผนและพัฒนาบุคลากรทางการศึกษา" }
+      ]},
+      student: { label: "กิจกรรมนักเรียนและวินัย", imgs: [
+        { url: "https://lh3.googleusercontent.com/pw/AP1GczNBhVBPDQSGpnZELOQyPg2UlXKJEiDdSZh8ExgQzhkikHoqIBPYnFqomrXgDi-ViE5A07AvCMOrs7PH6TI49ShjkFCZzZeRsCPoXcw2MDBPsMlPGRjWfHSuGrEvtFqsn0ku2oJuB7w-aKhAH5CW8hzlSw=w1304-h869-s-no-gm?authuser=0", cap: "กิจกรรมส่งเสริมศักยภาพและวินัยนักเรียน" },
+        { url: "https://lh3.googleusercontent.com/pw/AP1GczP0PdE35t_X0PKjUMdYU4Vv0tDOWkguzofTKzX7iSIN5oUMTvMRNiAki_2FCfqD1282TcbDKRj2mRYU0atalLFPD3o3ksaOl_awusXlBCu7daxHK-VFRVZ5pcmV_o-6MxPeH8UqwhrrkNkvWLX5Drtfng=w1305-h869-s-no-gm?authuser=0", cap: "การทำงานร่วมกันของคณะครูและบุคลากร" }
+      ]}
+    };
+
+    let curTheme = "hr", curIdx = 0, autoPlay = true, timer = null;
+
+    function renderSlideshow() {
+      const g = galleryData[curTheme];
+      curIdx = (curIdx + g.imgs.length) % g.imgs.length;
+      const item = g.imgs[curIdx];
+      const imgEl = document.getElementById("slideMainImage");
+      imgEl.classList.add("fading");
+      setTimeout(() => { imgEl.src = item.url; document.getElementById("slideBackdropBlur").style.backgroundImage = `url('${item.url}')`; imgEl.classList.remove("fading"); }, 140);
+      document.getElementById("slideThemeLabel").textContent = g.label;
+      document.getElementById("slideCaptionTitle").textContent = item.cap;
+      document.getElementById("slideCounterBadge").textContent = `${curIdx + 1} / ${g.imgs.length}`;
+      document.getElementById("slideshowThumbsStrip").innerHTML = g.imgs.map((x, idx) => `<button type="button" class="slide-thumb-btn ${idx === curIdx ? "active" : ""}" onclick="curIdx=${idx};renderSlideshow();"><img src="${x.url}" alt="ภาพย่อ" referrerpolicy="no-referrer"></button>`).join("");
+    }
+
+    function startSlideTimer() { clearInterval(timer); if (autoPlay) timer = setInterval(() => { curIdx++; renderSlideshow(); }, 4500); }
+    function stepSlide(d) { curIdx += d; renderSlideshow(); startSlideTimer(); }
+    function switchGalleryTheme(k) { curTheme = k; curIdx = 0; document.getElementById("btnGalleryHr").classList.toggle("active", k === "hr"); document.getElementById("btnGalleryStudent").classList.toggle("active", k === "student"); renderSlideshow(); startSlideTimer(); }
+    function toggleAutoSlide() { autoPlay = !autoPlay; document.getElementById("autoSlideIcon").className = autoPlay ? "fa-solid fa-pause" : "fa-solid fa-play"; document.getElementById("autoSlideText").textContent = autoPlay ? "เล่นอัตโนมัติ" : "หยุดชั่วคราว"; startSlideTimer(); }
+    function openPhotoLightbox() { const item = galleryData[curTheme].imgs[curIdx]; document.getElementById("lightboxImage").src = item.url; document.getElementById("lightboxCaption").textContent = item.cap; document.getElementById("photoLightboxModal").classList.add("active"); }
+
+    function initCharts() {
+      new Chart(document.getElementById("hrBarChart"), {
+        type: "bar",
+        data: { labels: ["งานบุคคล", "พัฒนานักเรียน", "ดูแลช่วยเหลือ", "วินัย"], datasets: [{ data: [9, 6, 5, 5], backgroundColor: ["#DE5C8E", "#141416", "#2D8A68", "#C24174"], borderRadius: 8 }] },
+        options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } }, responsive: true, maintainAspectRatio: false }
+      });
+      new Chart(document.getElementById("hrDoughnutChart"), {
+        type: "doughnut",
+        data: { labels: ["งานบุคคล (9)", "พัฒนานักเรียน (6)", "ดูแลช่วยเหลือ (5)", "วินัย (5)"], datasets: [{ data: [9, 6, 5, 5], backgroundColor: ["#DE5C8E", "#141416", "#2D8A68", "#C24174"] }] },
+        options: { plugins: { legend: { position: "bottom" } }, responsive: true, maintainAspectRatio: false }
+      });
+    }
+
+    const searchInput = document.getElementById("heroQuickSearch"), dropdown = document.getElementById("heroSearchResults");
+    function triggerHeroSearch() {
+      const q = searchInput.value.trim().toLowerCase();
+      if (!q) { dropdown.classList.remove("active"); return; }
+      const hits = [
+        ...hrUnits.filter(u => u.name.toLowerCase().includes(q)).map(u => ({ label: u.name, tag: u.tag, href: "#organization-section" })),
+        ...hrStaff.filter(s => s.name.toLowerCase().includes(q) || s.role.toLowerCase().includes(q)).map(s => ({ label: `${s.name} (${s.role})`, tag: "บุคลากร", href: "#staff-directory" }))
+      ].slice(0, 6);
+      dropdown.innerHTML = hits.length ? hits.map(h => `<a href="${h.href}" class="search-result-item" onclick="dropdown.classList.remove('active')"><span>${h.label}</span><span style="font-size:0.72rem;font-weight:700;padding:2px 8px;border-radius:9999px;background:#FDF2F6;color:#DE5C8E;">${h.tag}</span></a>`).join("") : `<div class="search-result-item" style="color:#9CA3AF;">ไม่พบรายการที่ตรงกับ "${searchInput.value}"</div>`;
+      dropdown.classList.add("active");
+    }
+    searchInput.addEventListener("input", triggerHeroSearch);
+    document.addEventListener("click", e => { if (!e.target.closest(".hero-search-box")) dropdown.classList.remove("active"); if (!e.target.closest(".floating-dock")) document.getElementById("quickContactMenu").classList.remove("open"); });
+
+    function openMobileDrawer() { document.getElementById("mobileDrawer").classList.add("open"); document.getElementById("mobileDrawerBackdrop").classList.add("open"); document.body.style.overflow = "hidden"; }
+    function closeMobileDrawer() { document.getElementById("mobileDrawer").classList.remove("open"); document.getElementById("mobileDrawerBackdrop").classList.remove("open"); document.body.style.overflow = ""; }
+    document.getElementById("mobileMenuBtn").addEventListener("click", () => document.getElementById("mobileDrawer").classList.contains("open") ? closeMobileDrawer() : openMobileDrawer());
+
+    function toggleFaq(btn) { const item = btn.closest(".faq-item"); const wasOpen = item.classList.contains("open"); document.querySelectorAll("#faqAccordionList .faq-item").forEach(el => el.classList.remove("open")); if (!wasOpen) item.classList.add("open"); }
+
+    const track = document.getElementById("newsCarouselTrack");
+    document.getElementById("prevNewsBtn").addEventListener("click", () => track.scrollBy({ left: -302, behavior: "smooth" }));
+    document.getElementById("nextNewsBtn").addEventListener("click", () => track.scrollBy({ left: 302, behavior: "smooth" }));
+
+    window.addEventListener("scroll", () => {
+      document.getElementById("mainNavbar").classList.toggle("scrolled", window.scrollY > 16);
+      document.getElementById("backToTopBtn").classList.toggle("visible", window.scrollY > 360);
+    }, { passive: true });
+
+    document.addEventListener("DOMContentLoaded", () => { renderUnits(); renderSlideshow(); startSlideTimer(); initCharts(); });
+  </script>
+</body>
+</html>
