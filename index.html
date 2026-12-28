@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>กลุ่มบริหารงานบุคคล | โรงเรียนวัดสุทธิวราราม (Personnel Administration Division)</title>
-  <meta name="description" content="ศูนย์รวมข้อมูลกลุ่มบริหารงานบุคคล โรงเรียนวัดสุทธิวราราม งานบุคคล งานพัฒนาบุคลากร ส่งเสริมพัฒนานักเรียน ระบบดูแลช่วยเหลือนักเรียน และวินัยความประพฤติ">
+  <meta name="description" content="ศูนย์รวมข้อมูลกลุ่มบริหารงานบุคคล โรงเรียนวัดสุทธิวราราม ระบบ DPIS บันทึกข้อมูลการพัฒนาตนเอง ไปราชการ ประชุม อบรม สัมมนา งานบุคคล พัฒนานักเรียน และวินัยความประพฤติ">
 
   <!-- Favicon & Apple Touch Icon -->
   <link rel="icon" type="image/png" href="https://suthi.ac.th/wp-content/uploads/2022/11/SUTHIWARARAM_SCHOOL_LOGO.png">
@@ -15,9 +15,15 @@
   <meta property="og:locale" content="th_TH">
   <meta property="og:site_name" content="กลุ่มบริหารงานบุคคล โรงเรียนวัดสุทธิวราราม">
   <meta property="og:title" content="กลุ่มบริหารงานบุคคล | โรงเรียนวัดสุทธิวราราม">
-  <meta property="og:description" content="Personnel Administration Division โครงสร้างงานบุคคล พัฒนาบุคลากร กิจการนักเรียน ระบบดูแลช่วยเหลือ และวินัยความประพฤติ">
+  <meta property="og:description" content="Personnel Administration Division ระบบ DPIS บันทึกการพัฒนาตนเอง โครงสร้างงานบุคคล พัฒนานักเรียน ระบบดูแลช่วยเหลือ และวินัยความประพฤติ">
   <meta property="og:url" content="https://suthi.ac.th/department/personnel/">
   <meta property="og:image" content="https://suthi.ac.th/wp-content/uploads/2022/11/SUTHIWARARAM_SCHOOL_LOGO.png">
+
+  <!-- Twitter Card Metadata -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="กลุ่มบริหารงานบุคคล | โรงเรียนวัดสุทธิวราราม">
+  <meta name="twitter:description" content="ศูนย์รวมข้อมูลกลุ่มบริหารงานบุคคล โรงเรียนวัดสุทธิวราราม">
+  <meta name="twitter:image" content="https://suthi.ac.th/wp-content/uploads/2022/11/SUTHIWARARAM_SCHOOL_LOGO.png">
 
   <!-- Google Fonts: IBM Plex Sans Thai & Prompt -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -737,6 +743,58 @@
     .section-heading { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; color: var(--text-main); line-height: 1.25; }
     .section-sub { color: var(--text-secondary); font-size: 0.95rem; margin-top: 4px; }
 
+    /* Systems Grid */
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 20px; }
+
+    .service-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.25s var(--ease-out-expo), border-color 0.2s, box-shadow 0.25s;
+    }
+
+    .service-card:hover { border-color: var(--chula-pink); box-shadow: var(--shadow-hover); transform: translateY(-3px); }
+
+    .service-icon-wrap {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--chula-pink-soft);
+      color: var(--chula-pink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      margin-bottom: 16px;
+    }
+
+    .service-icon-wrap.green { background: var(--suthi-green-soft); color: var(--suthi-green); }
+    .service-card h3 { font-size: 1.08rem; font-weight: 700; margin-bottom: 6px; }
+    .service-card p { font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 16px; }
+    .service-actions-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+
+    .service-pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 9999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .service-pill-link.primary { background: var(--chula-pink); color: #FFFFFF; }
+    .service-pill-link.primary:hover { background: var(--chula-pink-dark); }
+    .service-pill-link.secondary { background: var(--bg-gray); color: var(--text-main); border: 1px solid var(--border-color); }
+    .service-pill-link.secondary:hover { border-color: var(--text-main); }
+
     /* News Carousel */
     .news-carousel-track {
       display: flex;
@@ -1067,7 +1125,6 @@
     .org-dept-label { font-size: 0.72rem; font-weight: 700; color: var(--chula-pink); margin-bottom: 2px; }
     .org-dept-label.green { color: var(--suthi-green); }
     .org-person-name { font-size: 0.98rem; font-weight: 700; color: var(--text-main); line-height: 1.35; }
-    .org-duties { font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 10px; }
 
     .org-contact-foot {
       padding-top: 8px;
@@ -1110,11 +1167,11 @@
     .floating-dock { position: fixed; right: 22px; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); z-index: 1500; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
     .back-to-top-btn { width: 46px; height: 46px; border-radius: 50%; background: var(--bg-white); color: var(--text-main); border: 1px solid var(--border-color); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); display: flex; align-items: center; justify-content: center; cursor: pointer; opacity: 0; visibility: hidden; transform: translateY(10px); transition: all 0.25s ease; }
     .back-to-top-btn.visible { opacity: 1; visibility: visible; transform: translateY(0); }
-    .quick-contact-menu { display: none; flex-direction: column; gap: 8px; background: #FFFFFF; border: 1px solid var(--border-color); border-radius: 20px; padding: 12px; min-width: 245px; box-shadow: 0 18px 40px rgba(20, 20, 22, 0.18); }
+    .quick-contact-menu { display: none; flex-direction: column; gap: 8px; background: #FFFFFF; border: 1px solid var(--border-color); border-radius: 20px; padding: 12px; min-width: 265px; box-shadow: 0 18px 40px rgba(20, 20, 22, 0.18); }
     .quick-contact-menu.open { display: flex; }
     .qc-link { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 12px; text-decoration: none; color: var(--text-main); font-size: 0.86rem; font-weight: 600; }
     .qc-link:hover { background: var(--bg-gray); }
-    .qc-icon { width: 32px; height: 32px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #FFFFFF; font-size: 0.9rem; }
+    .qc-icon { width: 32px; height: 32px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #FFFFFF; font-size: 0.9rem; flex-shrink: 0; }
     .quick-contact-fab { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 9999px; background: linear-gradient(135deg, var(--chula-pink) 0%, var(--chula-pink-dark) 100%); color: #FFFFFF; border: none; font-family: inherit; font-size: 0.9rem; font-weight: 700; cursor: pointer; box-shadow: 0 12px 28px rgba(222, 92, 142, 0.38); }
 
     .modal-overlay { position: fixed; inset: 0; background: rgba(20, 20, 22, 0.75); backdrop-filter: blur(6px); z-index: 2000; display: none; align-items: center; justify-content: center; padding: 16px; }
@@ -1164,9 +1221,9 @@
     <div class="top-utility-inner">
       <div>กลุ่มบริหารงานบุคคล โรงเรียนวัดสุทธิวราราม • Personnel Administration Division</div>
       <div class="utility-links">
+        <a href="https://suthipersonnel.vercel.app/dpis" target="_blank" rel="noopener"><i class="fa-solid fa-database"></i> ระบบ DPIS พัฒนาตนเอง</a>
         <a href="https://suthi.ac.th/department/personnel/" target="_blank" rel="noopener"><i class="fa-solid fa-users-gear"></i> หน้ากลุ่มบริหารงานบุคคล</a>
         <a href="https://suthi.ac.th/teacher/service/" target="_blank" rel="noopener"><i class="fa-solid fa-id-card"></i> ระบบบริการครู</a>
-        <a href="https://suthi.ac.th/student/document-hr/" target="_blank" rel="noopener"><i class="fa-solid fa-file-lines"></i> เอกสาร HR นักเรียน</a>
         <a href="mailto:sarabun@suthi.ac.th"><i class="fa-regular fa-envelope"></i> sarabun@suthi.ac.th</a>
       </div>
     </div>
@@ -1185,17 +1242,17 @@
       </a>
 
       <ul class="nav-menu-desktop" id="desktopNavMenu">
+        <li><a href="#dpis-systems" class="nav-link" data-section="dpis-systems">ระบบสารสนเทศ</a></li>
         <li><a href="#news-section" class="nav-link" data-section="news-section">ประกาศ HR</a></li>
         <li><a href="#gallery-section" class="nav-link" data-section="gallery-section">ภาพบรรยากาศ</a></li>
         <li><a href="#organization-section" class="nav-link" data-section="organization-section">โครงสร้างงาน</a></li>
         <li><a href="#staff-directory" class="nav-link" data-section="staff-directory">บุคลากร</a></li>
-        <li><a href="#structure-stats" class="nav-link" data-section="structure-stats">สรุปโครงสร้าง</a></li>
         <li><a href="#faq-section" class="nav-link" data-section="faq-section">คำถามที่พบบ่อย</a></li>
       </ul>
 
       <div class="mobile-nav-actions">
-        <a href="https://suthi.ac.th/department/personnel/" target="_blank" rel="noopener" class="mobile-quick-grade-btn">
-          <i class="fa-solid fa-users-gear"></i> HR Suthi
+        <a href="https://suthipersonnel.vercel.app/dpis" target="_blank" rel="noopener" class="mobile-quick-grade-btn">
+          <i class="fa-solid fa-database"></i> DPIS
         </a>
         <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="เปิดเมนูนำทาง" aria-expanded="false">
           <span class="hamburger-bars"><span></span><span></span><span></span></span>
@@ -1221,20 +1278,20 @@
     <div class="drawer-body">
       <div class="drawer-section-label">ทางลัดกลุ่มบริหารงานบุคคล</div>
       <div class="drawer-quick-grid">
+        <a href="https://suthipersonnel.vercel.app/dpis" target="_blank" rel="noopener" class="drawer-quick-tile">
+          <div class="drawer-quick-icon"><i class="fa-solid fa-database"></i></div>
+          <strong>DPIS พัฒนาตนเอง</strong>
+          <span>ไปราชการ/อบรม/สัมมนา</span>
+        </a>
         <a href="https://suthi.ac.th/department/personnel/" target="_blank" rel="noopener" class="drawer-quick-tile">
-          <div class="drawer-quick-icon"><i class="fa-solid fa-users-gear"></i></div>
+          <div class="drawer-quick-icon green"><i class="fa-solid fa-users-gear"></i></div>
           <strong>หน้า HR หลัก</strong>
           <span>suthi.ac.th</span>
         </a>
         <a href="https://suthi.ac.th/teacher/service/" target="_blank" rel="noopener" class="drawer-quick-tile">
-          <div class="drawer-quick-icon green"><i class="fa-solid fa-certificate"></i></div>
+          <div class="drawer-quick-icon"><i class="fa-solid fa-certificate"></i></div>
           <strong>วิทยฐานะ / DPA</strong>
           <span>บริการครู</span>
-        </a>
-        <a href="https://suthi.ac.th/student/document-hr/" target="_blank" rel="noopener" class="drawer-quick-tile">
-          <div class="drawer-quick-icon"><i class="fa-solid fa-file-lines"></i></div>
-          <strong>เอกสาร HR</strong>
-          <span>สำหรับนักเรียน</span>
         </a>
         <a href="https://stvolunteer.vercel.app/" target="_blank" rel="noopener" class="drawer-quick-tile">
           <div class="drawer-quick-icon green"><i class="fa-solid fa-hand-holding-heart"></i></div>
@@ -1245,6 +1302,9 @@
 
       <div class="drawer-section-label">หมวดหมู่เนื้อหา</div>
       <nav class="drawer-nav-list" id="mobileDrawerNavList">
+        <a href="#dpis-systems" class="drawer-nav-item" onclick="closeMobileDrawer()">
+          <div class="drawer-nav-left"><div class="drawer-nav-icon"><i class="fa-solid fa-database"></i></div><div><div class="drawer-nav-title">ระบบสารสนเทศ DPIS</div><div class="drawer-nav-sub">บันทึกการพัฒนาตนเองและไปราชการ</div></div></div>
+        </a>
         <a href="#news-section" class="drawer-nav-item" onclick="closeMobileDrawer()">
           <div class="drawer-nav-left"><div class="drawer-nav-icon"><i class="fa-solid fa-bullhorn"></i></div><div><div class="drawer-nav-title">ประกาศและผลงาน HR</div><div class="drawer-nav-sub">รับสมัครบุคลากรและวิทยฐานะ</div></div></div>
         </a>
@@ -1257,18 +1317,15 @@
         <a href="#staff-directory" class="drawer-nav-item" onclick="closeMobileDrawer()">
           <div class="drawer-nav-left"><div class="drawer-nav-icon"><i class="fa-solid fa-address-book"></i></div><div><div class="drawer-nav-title">ทำเนียบบุคลากร HR</div><div class="drawer-nav-sub">ผู้รับผิดชอบและอีเมลติดต่อ</div></div></div>
         </a>
-        <a href="#structure-stats" class="drawer-nav-item" onclick="closeMobileDrawer()">
-          <div class="drawer-nav-left"><div class="drawer-nav-icon"><i class="fa-solid fa-chart-column"></i></div><div><div class="drawer-nav-title">สรุปโครงสร้าง</div><div class="drawer-nav-sub">กราฟสัดส่วนงานและเบอร์ต่อ</div></div></div>
-        </a>
         <a href="#faq-section" class="drawer-nav-item" onclick="closeMobileDrawer()">
-          <div class="drawer-nav-left"><div class="drawer-nav-icon"><i class="fa-solid fa-circle-question"></i></div><div><div class="drawer-nav-title">คำถามที่พบบ่อย</div><div class="drawer-nav-sub">ติดต่อ โทรสาร และเอกสาร</div></div></div>
+          <div class="drawer-nav-left"><div class="drawer-nav-icon"><i class="fa-solid fa-circle-question"></i></div><div><div class="drawer-nav-title">คำถามที่พบบ่อย</div><div class="drawer-nav-sub">ติดต่อ DPIS และเอกสาร</div></div></div>
         </a>
       </nav>
     </div>
 
     <div class="drawer-footer">
       <a href="tel:022114192" class="drawer-call-btn"><i class="fa-solid fa-phone" style="color:var(--chula-pink);"></i> โทร 02-211-4192</a>
-      <a href="#footer-contact-map" onclick="closeMobileDrawer()" class="btn-pill-pink" style="padding:10px 14px; min-height:40px; border-radius:12px; font-size:0.84rem;"><i class="fa-solid fa-location-dot"></i> แผนที่</a>
+      <a href="https://suthipersonnel.vercel.app/dpis" target="_blank" rel="noopener" class="btn-pill-pink" style="padding:10px 14px; min-height:40px; border-radius:12px; font-size:0.84rem;"><i class="fa-solid fa-database"></i> DPIS</a>
     </div>
   </aside>
 
@@ -1279,7 +1336,7 @@
         <div>
           <div class="status-pill">
             <span class="pulse-dot"></span>
-            <span>PERSONNEL ADMINISTRATION • SUTHI HR</span>
+            <span>PERSONNEL ADMINISTRATION • SUTHI HR & DPIS</span>
           </div>
 
           <h1 class="hero-display-title">
@@ -1288,22 +1345,22 @@
           </h1>
 
           <p class="hero-lead">
-            ดูแลงานบริหารทรัพยากรบุคคล อัตรากำลัง วิทยฐานะ ทะเบียนประวัติ การเลื่อนเงินเดือน เครื่องราชอิสริยาภรณ์ พร้อมกลุ่มงานส่งเสริมพัฒนานักเรียน ระบบดูแลช่วยเหลือ และวินัยความประพฤติ
+            ดูแลงานบริหารทรัพยากรบุคคล อัตรากำลัง วิทยฐานะ ทะเบียนประวัติ เงินเดือน เครื่องราชอิสริยาภรณ์ พร้อมระบบสารสนเทศบันทึกข้อมูลการพัฒนาตนเอง (ไปราชการ / ประชุม / อบรม / สัมมนา) และกลุ่มงานส่งเสริมนักเรียน
           </p>
 
           <div class="hero-search-box">
             <div class="hero-search-input-wrap">
               <i class="fa-solid fa-magnifying-glass" style="color:#9CA3AF; margin-right:10px;"></i>
-              <input type="text" id="heroQuickSearch" class="hero-search-input" placeholder="ค้นหางานบุคคล วิทยฐานะ สภานักเรียน หรือชื่อบุคลากร..." autocomplete="off">
+              <input type="text" id="heroQuickSearch" class="hero-search-input" placeholder="ค้นหา DPIS พัฒนาตนเอง วิทยฐานะ สภานักเรียน หรือชื่อบุคลากร..." autocomplete="off">
               <button type="button" class="hero-search-btn" onclick="triggerHeroSearch()">ค้นหา <i class="fa-solid fa-arrow-right"></i></button>
             </div>
             <div class="search-results-dropdown" id="heroSearchResults"></div>
           </div>
 
           <div class="smart-chips">
+            <a href="https://suthipersonnel.vercel.app/dpis" target="_blank" rel="noopener" class="smart-chip"><i class="fa-solid fa-database" style="color:var(--chula-pink);"></i> ระบบ DPIS พัฒนาตนเอง</a>
             <a href="#organization-section" class="smart-chip"><i class="fa-solid fa-sitemap" style="color:var(--chula-pink);"></i> โครงสร้าง 25 งาน</a>
             <a href="#staff-directory" class="smart-chip"><i class="fa-solid fa-users" style="color:var(--suthi-green);"></i> ทำเนียบบุคลากร HR</a>
-            <a href="https://suthi.ac.th/teacher/service/" target="_blank" rel="noopener" class="smart-chip"><i class="fa-solid fa-certificate" style="color:var(--chula-pink);"></i> วิทยฐานะ / DPA</a>
             <a href="https://suthi.ac.th/department/personnel/" target="_blank" rel="noopener" class="smart-chip"><i class="fa-solid fa-globe" style="color:#4B5563;"></i> เว็บไซต์หลัก HR</a>
           </div>
         </div>
@@ -1312,22 +1369,22 @@
           <div class="bento-featured">
             <div>
               <div class="bento-top-row">
-                <span class="bento-badge-pink">HR & STUDENT AFFAIRS</span>
-                <a href="https://suthi.ac.th/department/personnel/" target="_blank" rel="noopener" class="bento-video-btn">
-                  <i class="fa-solid fa-arrow-up-right-from-square"></i> suthi.ac.th/department/personnel/
+                <span class="bento-badge-pink">DPIS SELF-DEVELOPMENT</span>
+                <a href="https://suthipersonnel.vercel.app/dpis" target="_blank" rel="noopener" class="bento-video-btn">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> suthipersonnel.vercel.app/dpis
                 </a>
               </div>
-              <h2>บริหารบุคลากรและส่งเสริมคุณภาพผู้เรียน</h2>
-              <p>เบอร์ภายใน: ต่อ 401 ห้องรองฯ กลุ่มบริหารงานบุคคลฯ • ต่อ 402 สำนักงานกลุ่มบริหารงานบุคคลฯ</p>
+              <h2>ระบบสารสนเทศบันทึกข้อมูลการพัฒนาตนเอง</h2>
+              <p>บันทึกและตรวจสอบข้อมูลการไปราชการ / ประชุม / อบรม / สัมมนา สำหรับครูและบุคลากร • เบอร์ภายใน ต่อ 401 / 402</p>
             </div>
             <div>
-              <a href="#organization-section" class="bento-featured-link">สำรวจโครงสร้างงานทั้งหมด <i class="fa-solid fa-arrow-right"></i></a>
+              <a href="https://suthipersonnel.vercel.app/dpis" target="_blank" rel="noopener" class="bento-featured-link">เข้าสู่ระบบ DPIS <i class="fa-solid fa-arrow-right"></i></a>
             </div>
           </div>
 
-          <a href="#organization-section" class="bento-tile">
-            <div class="bento-tile-head"><div class="bento-tile-icon"><i class="fa-solid fa-id-badge"></i></div><span class="bento-mini-tag">HR CORE</span></div>
-            <div><h3>งานบุคคล & วิทยฐานะ</h3><span>อัตรากำลัง เงินเดือน เครื่องราชฯ</span></div>
+          <a href="https://suthipersonnel.vercel.app/dpis" target="_blank" rel="noopener" class="bento-tile">
+            <div class="bento-tile-head"><div class="bento-tile-icon"><i class="fa-solid fa-clipboard-check"></i></div><span class="bento-mini-tag">DPIS</span></div>
+            <div><h3>ไปราชการ / อบรม</h3><span>บันทึกข้อมูลการพัฒนาตนเอง</span></div>
           </a>
 
           <a href="#organization-section" class="bento-tile">
@@ -1349,12 +1406,67 @@
 
       <div class="hero-metrics-strip">
         <div class="metric-item"><div class="metric-number">25<span>งาน</span></div><div class="metric-label">รายการงานในโครงสร้าง<br>กลุ่มบริหารงานบุคคล</div></div>
-        <div class="metric-item"><div class="metric-number">4<span>กลุ่ม</span></div><div class="metric-label">ภารกิจหลัก HR พัฒนานักเรียน<br>ดูแลช่วยเหลือ และวินัย</div></div>
+        <div class="metric-item"><div class="metric-number">DPIS</div><div class="metric-label">บันทึกการพัฒนาตนเอง<br>ไปราชการ ประชุม อบรม สัมมนา</div></div>
         <div class="metric-item"><div class="metric-number">401<span>/402</span></div><div class="metric-label">เบอร์ต่อภายใน<br>ห้องรองฯ และสำนักงาน HR</div></div>
         <div class="metric-item"><div class="metric-number">BTS</div><div class="metric-label">สถานีสะพานตากสิน<br>โรงเรียนวัดสุทธิวราราม</div></div>
       </div>
     </div>
   </header>
+
+  <!-- Section 0: ระบบสารสนเทศกลุ่มบริหารงานบุคคล -->
+  <section class="page-section" id="dpis-systems">
+    <div class="section-inner">
+      <div class="section-top-bar">
+        <div>
+          <h2 class="section-heading">ระบบสารสนเทศกลุ่มบริหารงานบุคคล</h2>
+          <p class="section-sub">บันทึกประวัติการพัฒนาตนเอง การไปราชการ ประชุม อบรม สัมมนา และบริการด้านบุคลากร</p>
+        </div>
+        <a href="https://suthipersonnel.vercel.app/dpis" target="_blank" rel="noopener" class="btn-pill-pink">
+          เปิดระบบ DPIS <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <div>
+            <div class="service-icon-wrap"><i class="fa-solid fa-database"></i></div>
+            <h3>ระบบสารสนเทศบันทึกข้อมูลการพัฒนาตนเอง (DPIS)</h3>
+            <p>บันทึกและตรวจสอบข้อมูลการพัฒนาตนเอง ข้อมูลการไปราชการ / ประชุม / อบรม / สัมมนา ของข้าราชการครูและบุคลากร</p>
+          </div>
+          <div class="service-actions-row">
+            <a href="https://suthipersonnel.vercel.app/dpis" target="_blank" rel="noopener" class="service-pill-link primary">
+              เข้าสู่ระบบ DPIS <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div>
+            <div class="service-icon-wrap green"><i class="fa-solid fa-certificate"></i></div>
+            <h3>ระบบบริการครูและส่งเสริมวิทยฐานะ</h3>
+            <p>เชื่อมโยงข้อมูลการประเมินวิทยฐานะ เอกสารประกอบการพิจารณา และบริการด้านบุคลากร</p>
+          </div>
+          <div class="service-actions-row">
+            <a href="https://suthi.ac.th/teacher/service/" target="_blank" rel="noopener" class="service-pill-link secondary">
+              เปิดบริการครู <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div>
+            <div class="service-icon-wrap"><i class="fa-solid fa-file-lines"></i></div>
+            <h3>เอกสาร HR และตรวจสอบชั่วโมงจิตอาสา</h3>
+            <p>เอกสารกลุ่มบริหารงานบุคคลสำหรับนักเรียนและระบบตรวจสอบชั่วโมงกิจกรรมจิตอาสา</p>
+          </div>
+          <div class="service-actions-row">
+            <a href="https://suthi.ac.th/student/document-hr/" target="_blank" rel="noopener" class="service-pill-link secondary">เอกสาร HR</a>
+            <a href="https://stvolunteer.vercel.app/" target="_blank" rel="noopener" class="service-pill-link secondary">จิตอาสา</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- Section 1: ประกาศและผลงานกลุ่มบริหารงานบุคคล -->
   <section class="page-section bg-tinted" id="news-section">
@@ -1362,7 +1474,7 @@
       <div class="section-top-bar">
         <div>
           <h2 class="section-heading">ประกาศและผลงานกลุ่มบริหารงานบุคคล</h2>
-          <p class="section-sub">สรุปประกาศสำคัญและบริการที่เกี่ยวข้องจาก suthi.ac.th</p>
+          <p class="section-sub">สรุปประกาศสำคัญและระบบบันทึกข้อมูลจากกลุ่มบริหารงานบุคคล</p>
         </div>
         <a href="https://suthi.ac.th/department/personnel/" target="_blank" rel="noopener" class="btn-pill-outline">ดูทั้งหมดบน suthi.ac.th <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
       </div>
@@ -1456,7 +1568,7 @@
     </div>
   </section>
 
-  <!-- Section 4: ทำเนียบบุคลากร (อ้างอิงจาก suthi.ac.th/department/personnel/) -->
+  <!-- Section 4: ทำเนียบบุคลากร -->
   <section class="page-section" id="staff-directory">
     <div class="section-inner">
       <div class="section-top-bar">
@@ -1476,7 +1588,7 @@
             <div class="exec-sub-info">ต่อ 401 ห้องรองฯ กลุ่มบริหารงานบุคคลฯ • ต่อ 402 สำนักงานกลุ่มบริหารงานบุคคลฯ • สารบรรณกลาง: sarabun@suthi.ac.th</div>
           </div>
         </div>
-        <a href="mailto:sarabun@suthi.ac.th" class="exec-glass-link"><i class="fa-regular fa-envelope"></i> sarabun@suthi.ac.th</a>
+        <a href="https://suthipersonnel.vercel.app/dpis" target="_blank" rel="noopener" class="exec-glass-link"><i class="fa-solid fa-database"></i> ระบบ DPIS พัฒนาตนเอง</a>
       </div>
 
       <div class="org-grid" id="hrStaffGrid"></div>
@@ -1518,24 +1630,24 @@
       <div class="section-top-bar" style="max-width:960px; margin:0 auto 24px;">
         <div>
           <h2 class="section-heading">คำถามที่พบบ่อย (FAQ)</h2>
-          <p class="section-sub">ข้อมูลติดต่อและการเข้าถึงเอกสารของกลุ่มบริหารงานบุคคล</p>
+          <p class="section-sub">ข้อมูลติดต่อ ระบบ DPIS และการเข้าถึงเอกสารของกลุ่มบริหารงานบุคคล</p>
         </div>
       </div>
 
       <div class="faq-list" id="faqAccordionList">
         <div class="faq-item open">
           <button type="button" class="faq-question-btn" onclick="toggleFaq(this)">
-            <div class="faq-q-left"><span class="faq-q-badge">การติดต่อ</span><span>ติดต่อกลุ่มบริหารงานบุคคลและสำนักงานได้ทางใด?</span></div>
+            <div class="faq-q-left"><span class="faq-q-badge">DPIS</span><span>บันทึกข้อมูลการพัฒนาตนเองและไปราชการ / ประชุม / อบรม / สัมมนาได้ที่ใด?</span></div>
             <i class="fa-solid fa-chevron-down"></i>
           </button>
-          <div class="faq-answer-panel">โทรศัพท์ <strong>02-211-4192</strong> หรือ <strong>02-211-6709</strong> (ต่อ 401 ห้องรองฯ กลุ่มบริหารงานบุคคลฯ / ต่อ 402 สำนักงานกลุ่มบริหารงานบุคคลฯ) หรืออีเมลสารบรรณกลาง <strong>sarabun@suthi.ac.th</strong></div>
+          <div class="faq-answer-panel">สามารถเข้าใช้งานระบบสารสนเทศบันทึกข้อมูลการพัฒนาตนเองได้ที่ <a href="https://suthipersonnel.vercel.app/dpis" target="_blank" rel="noopener" style="color:var(--chula-pink-dark); font-weight:600;">https://suthipersonnel.vercel.app/dpis</a></div>
         </div>
         <div class="faq-item">
           <button type="button" class="faq-question-btn" onclick="toggleFaq(this)">
-            <div class="faq-q-left"><span class="faq-q-badge green">วิทยฐานะ</span><span>ดูข้อมูลระบบบริการครูและเอกสาร HR นักเรียนได้ที่ไหน?</span></div>
+            <div class="faq-q-left"><span class="faq-q-badge green">การติดต่อ</span><span>ติดต่อกลุ่มบริหารงานบุคคลและสำนักงานได้ทางใด?</span></div>
             <i class="fa-solid fa-chevron-down"></i>
           </button>
-          <div class="faq-answer-panel">สามารถตรวจสอบระบบบริการครูและงานพัฒนาบุคลากรได้ที่ <a href="https://suthi.ac.th/teacher/service/" target="_blank" rel="noopener" style="color:var(--chula-pink-dark); font-weight:600;">suthi.ac.th/teacher/service/</a> และเอกสารสำหรับนักเรียนได้ที่ <a href="https://suthi.ac.th/student/document-hr/" target="_blank" rel="noopener" style="color:var(--chula-pink-dark); font-weight:600;">suthi.ac.th/student/document-hr/</a></div>
+          <div class="faq-answer-panel">โทรศัพท์ <strong>02-211-4192</strong> หรือ <strong>02-211-6709</strong> (ต่อ 401 ห้องรองฯ กลุ่มบริหารงานบุคคลฯ / ต่อ 402 สำนักงานกลุ่มบริหารงานบุคคลฯ) หรืออีเมลสารบรรณกลาง <strong>sarabun@suthi.ac.th</strong></div>
         </div>
       </div>
     </div>
@@ -1545,9 +1657,10 @@
   <div class="floating-dock">
     <button type="button" class="back-to-top-btn" id="backToTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="เลื่อนกลับด้านบน"><i class="fa-solid fa-arrow-up"></i></button>
     <div class="quick-contact-menu" id="quickContactMenu">
-      <a href="https://suthi.ac.th/department/personnel/" target="_blank" rel="noopener" class="qc-link"><span class="qc-icon" style="background:#DE5C8E;"><i class="fa-solid fa-globe"></i></span><span>suthi.ac.th/department/personnel/</span></a>
+      <a href="https://suthipersonnel.vercel.app/dpis" target="_blank" rel="noopener" class="qc-link"><span class="qc-icon" style="background:#DE5C8E;"><i class="fa-solid fa-database"></i></span><span>ระบบ DPIS พัฒนาตนเอง</span></a>
+      <a href="https://suthi.ac.th/department/personnel/" target="_blank" rel="noopener" class="qc-link"><span class="qc-icon" style="background:#141416;"><i class="fa-solid fa-globe"></i></span><span>suthi.ac.th/department/personnel/</span></a>
       <a href="tel:022114192" class="qc-link"><span class="qc-icon" style="background:#2D8A68;"><i class="fa-solid fa-phone"></i></span><span>โทร 02-211-4192 (ต่อ 401/402)</span></a>
-      <a href="mailto:sarabun@suthi.ac.th" class="qc-link"><span class="qc-icon" style="background:#141416;"><i class="fa-regular fa-envelope"></i></span><span>sarabun@suthi.ac.th</span></a>
+      <a href="mailto:sarabun@suthi.ac.th" class="qc-link"><span class="qc-icon" style="background:#4B5563;"><i class="fa-regular fa-envelope"></i></span><span>sarabun@suthi.ac.th</span></a>
     </div>
     <button type="button" class="quick-contact-fab" onclick="document.getElementById('quickContactMenu').classList.toggle('open')"><i class="fa-solid fa-headset"></i> <span>ติดต่อด่วน</span></button>
   </div>
@@ -1577,8 +1690,9 @@
       </div>
 
       <div>
-        <div class="footer-title">ลิงก์ที่เกี่ยวข้อง</div>
+        <div class="footer-title">ระบบและลิงก์ที่เกี่ยวข้อง</div>
         <ul class="footer-list">
+          <li><a href="https://suthipersonnel.vercel.app/dpis" target="_blank" rel="noopener">ระบบสารสนเทศบันทึกข้อมูลการพัฒนาตนเอง (DPIS)</a></li>
           <li><a href="https://suthi.ac.th/department/personnel/" target="_blank" rel="noopener">กลุ่มบริหารงานบุคคล (suthi.ac.th)</a></li>
           <li><a href="https://suthi.ac.th/teacher/service/" target="_blank" rel="noopener">ระบบบริการครูและบุคลากร</a></li>
           <li><a href="https://suthi.ac.th/student/document-hr/" target="_blank" rel="noopener">เอกสาร HR สำหรับนักเรียน</a></li>
@@ -1589,9 +1703,9 @@
       <div>
         <div class="footer-title">โครงสร้างในหน้า</div>
         <ul class="footer-list">
+          <li><a href="#dpis-systems">ระบบสารสนเทศ DPIS</a></li>
           <li><a href="#organization-section">โครงสร้าง 25 งาน</a></li>
           <li><a href="#staff-directory">ทำเนียบบุคลากร</a></li>
-          <li><a href="#structure-stats">สรุปโครงสร้าง</a></li>
           <li><a href="#faq-section">คำถามที่พบบ่อย</a></li>
         </ul>
       </div>
@@ -1607,7 +1721,7 @@
 
     <div class="footer-bottom">
       <div>© 2026 กลุ่มบริหารงานบุคคล โรงเรียนวัดสุทธิวราราม</div>
-      <div>suthi.ac.th/department/personnel/</div>
+      <div>suthipersonnel.vercel.app/dpis</div>
     </div>
   </footer>
 
@@ -1698,9 +1812,9 @@
     `).join("");
 
     const hrNews = [
-      { title: "ประกาศรับสมัครคัดเลือกบุคลากรและเจ้าหน้าที่", cat: "รับสมัครงาน", color: "#DE5C8E", desc: "ติดตามประกาศรับสมัครลูกจ้างชั่วคราวและบุคลากรบนเว็บไซต์หลักโรงเรียน", url: "https://suthi.ac.th/department/personnel/" },
-      { title: "การส่งเสริมและประเมินวิทยฐานะ (DPA)", cat: "พัฒนาบุคลากร", color: "#2D8A68", desc: "เชื่อมโยงระบบบริการครูและบุคลากรทางการศึกษาของโรงเรียนวัดสุทธิวราราม", url: "https://suthi.ac.th/teacher/service/" },
-      { title: "เอกสารกลุ่มบริหารงานบุคคลสำหรับนักเรียน", cat: "เอกสาร HR", color: "#141416", desc: "ตรวจสอบเอกสารและข้อมูลการนับรุ่นนักเรียนของโรงเรียน", url: "https://suthi.ac.th/student/document-hr/" }
+      { title: "ระบบสารสนเทศบันทึกข้อมูลการพัฒนาตนเอง (ไปราชการ / ประชุม / อบรม / สัมมนา)", cat: "DPIS", color: "#DE5C8E", desc: "เข้าใช้งานได้ที่ https://suthipersonnel.vercel.app/dpis", url: "https://suthipersonnel.vercel.app/dpis" },
+      { title: "ประกาศรับสมัครคัดเลือกบุคลากรและเจ้าหน้าที่", cat: "รับสมัครงาน", color: "#141416", desc: "ติดตามประกาศรับสมัครลูกจ้างชั่วคราวและบุคลากรบนเว็บไซต์หลักโรงเรียน", url: "https://suthi.ac.th/department/personnel/" },
+      { title: "การส่งเสริมและประเมินวิทยฐานะ (DPA)", cat: "พัฒนาบุคลากร", color: "#2D8A68", desc: "เชื่อมโยงระบบบริการครูและบุคลากรทางการศึกษาของโรงเรียนวัดสุทธิวราราม", url: "https://suthi.ac.th/teacher/service/" }
     ];
 
     document.getElementById("newsCarouselTrack").innerHTML = hrNews.map((n, i) => `
@@ -1775,14 +1889,18 @@
     }
 
     const searchInput = document.getElementById("heroQuickSearch"), dropdown = document.getElementById("heroSearchResults");
+    const systemHits = [
+      { label: "ระบบสารสนเทศบันทึกข้อมูลการพัฒนาตนเอง (ไปราชการ / ประชุม / อบรม / สัมมนา)", tag: "DPIS", href: "https://suthipersonnel.vercel.app/dpis", external: true }
+    ];
     function triggerHeroSearch() {
       const q = searchInput.value.trim().toLowerCase();
       if (!q) { dropdown.classList.remove("active"); return; }
       const hits = [
-        ...hrUnits.filter(u => u.name.toLowerCase().includes(q)).map(u => ({ label: u.name, tag: u.tag, href: "#organization-section" })),
-        ...hrStaff.filter(s => s.name.toLowerCase().includes(q) || s.role.toLowerCase().includes(q)).map(s => ({ label: `${s.name} (${s.role})`, tag: "บุคลากร", href: "#staff-directory" }))
+        ...systemHits.filter(s => s.label.toLowerCase().includes(q) || s.tag.toLowerCase().includes(q)),
+        ...hrUnits.filter(u => u.name.toLowerCase().includes(q)).map(u => ({ label: u.name, tag: u.tag, href: "#organization-section", external: false })),
+        ...hrStaff.filter(s => s.name.toLowerCase().includes(q) || s.role.toLowerCase().includes(q)).map(s => ({ label: `${s.name} (${s.role})`, tag: "บุคลากร", href: "#staff-directory", external: false }))
       ].slice(0, 6);
-      dropdown.innerHTML = hits.length ? hits.map(h => `<a href="${h.href}" class="search-result-item" onclick="dropdown.classList.remove('active')"><span>${h.label}</span><span style="font-size:0.72rem;font-weight:700;padding:2px 8px;border-radius:9999px;background:#FDF2F6;color:#DE5C8E;">${h.tag}</span></a>`).join("") : `<div class="search-result-item" style="color:#9CA3AF;">ไม่พบรายการที่ตรงกับ "${searchInput.value}"</div>`;
+      dropdown.innerHTML = hits.length ? hits.map(h => `<a href="${h.href}" ${h.external ? 'target="_blank" rel="noopener"' : ""} class="search-result-item" onclick="dropdown.classList.remove('active')"><span>${h.label}</span><span style="font-size:0.72rem;font-weight:700;padding:2px 8px;border-radius:9999px;background:#FDF2F6;color:#DE5C8E;">${h.tag}</span></a>`).join("") : `<div class="search-result-item" style="color:#9CA3AF;">ไม่พบรายการที่ตรงกับ "${searchInput.value}"</div>`;
       dropdown.classList.add("active");
     }
     searchInput.addEventListener("input", triggerHeroSearch);
